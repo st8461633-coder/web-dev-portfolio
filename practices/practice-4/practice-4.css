@@ -676,3 +676,114 @@ code {
         grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 }
+/* Заборона зуму при швидкому подвійному натисканні на клавіатуру */
+.fit-viewport,
+.fit-target,
+.fit-target button,
+.fit-target [class*="key"] {
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+}
+
+/* Щоб при швидких кліках не виділявся текст на клавішах і не з'являлось меню iOS */
+.fit-target button,
+.fit-target [class*="key"] {
+    -webkit-user-select: none;
+    user-select: none;
+    -webkit-touch-callout: none;
+}
+
+/* Якщо на сторінці є <input> чи <textarea>, розмір шрифту < 16px викликає авто-зум на iPhone */
+input,
+textarea {
+    font-size: 16px;
+}
+
+/* Автоматичне масштабування під екран телефону / планшета */
+@media (max-width: 900px) {
+    html,
+    body {
+        overflow-x: clip;
+        overscroll-behavior: none;
+    }
+
+    .fit-viewport {
+        position: relative;
+        width: 100%;
+        overflow: hidden;
+        margin: 0 auto;
+    }
+
+    .fit-target {
+        position: absolute;
+        top: 0;
+        left: 50%;
+        width: max-content; /* Якщо клавіатура стискається — заміни на її ширину з ПК, наприклад 1060px */
+        transform-origin: top center;
+    }
+}
+/* ==================== МОБІЛЬНА АДАПТАЦІЯ ТА ЗАХИСТ ВІД ЗУМУ ==================== */
+
+/* Вимикаємо подвійний тап-зум і виділення тексту на всіх клавішах та їхніх <span>/<svg> */
+.fit-viewport,
+.fit-target,
+.fit-target *,
+.key {
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.fit-target .key,
+.key {
+    -webkit-user-select: none;
+    user-select: none;
+    -webkit-touch-callout: none;
+}
+
+/* На екранах <= 900px клавіатура автоматично масштабується й поміщається повністю */
+@media (max-width: 900px) {
+    html,
+    body {
+        overflow-x: clip;
+        overscroll-behavior: none;
+    }
+
+    .page {
+        padding: 16px 10px 24px;
+        gap: 16px;
+    }
+
+    .page-header {
+        grid-template-columns: 1fr;
+        gap: 10px;
+    }
+
+    .header-nav {
+        justify-content: start;
+    }
+
+    .stage {
+        width: 100%;
+        min-width: 0;
+        gap: 16px;
+    }
+
+    .keyboard-scroll.fit-viewport {
+        position: relative;
+        width: 100%;
+        min-width: 0;
+        padding: 0;
+        overflow: visible;
+    }
+
+    .keyboard-unit.fit-target {
+        position: absolute;
+        top: 0;
+        left: 50%;
+        width: 1140px;
+        min-width: 0;
+        max-width: none;
+        margin: 0;
+        transform-origin: top center;
+    }
+}

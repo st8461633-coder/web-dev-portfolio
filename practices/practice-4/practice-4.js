@@ -163,3 +163,50 @@
         headerNav.prepend(toggleBtn);
     }
 })();
+(function () {
+    const viewport = document.querySelector(".fit-viewport");
+    const target = document.querySelector(".fit-target");
+    if (!viewport || !target) return;
+
+    const MOBILE_MAX = 900;
+    const BOTTOM_PAD = 18;
+    const EXTRA_SHADOW_H = 12;
+
+    function fitToScreen() {
+        if (window.innerWidth > MOBILE_MAX) {
+            viewport.style.height = "";
+            target.style.transform = "";
+            return;
+        }
+
+        const natW = target.offsetWidth;
+        const natH = target.offsetHeight;
+        if (!natW || !natH) return;
+
+        const rect = viewport.getBoundingClientRect();
+        const topOffset = Math.max(rect.top + window.scrollY, 0);
+        const vpH = window.visualViewport
+            ? window.visualViewport.height
+            : window.innerHeight;
+
+        const availW = Math.max(viewport.clientWidth, 100);
+        const availH = Math.max(vpH - topOffset - BOTTOM_PAD, 120);
+
+        const scale = Math.min(availW / natW, availH / natH, 1);
+
+        target.style.transform = `translateX(-50%) scale(${scale})`;
+        viewport.style.height = `${Math.ceil(natH * scale + EXTRA_SHADOW_H * scale)}px`;
+    }
+
+    fitToScreen();
+    window.addEventListener("load", fitToScreen);
+    window.addEventListener("resize", fitToScreen);
+    window.addEventListener("orientationchange", () => setTimeout(fitToScreen, 120));
+    if (document.fonts && document.fonts.ready) {
+        document.fonts.ready.then(fitToScreen);
+    }
+
+    viewport.addEventListener("dblclick", (e) => {
+        e.preventDefault();
+    });
+})();

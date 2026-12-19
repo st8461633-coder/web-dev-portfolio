@@ -3,351 +3,354 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Данило Вальчук — Портфоліо (ЛР/ПР №5)</title>
-    <!-- Шрифт Inter із повною підтримкою кирилиці та латиниці (заміна Heebo з макету) -->
+    <title>Лабораторна робота №5 / №8 — Адаптивне портфоліо (Figma UI)</title>
+    <!-- Шрифт Heebo за макетом Portfolio UI - Web & Mobile -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="lab5.css">
 </head>
 <body>
-    <!-- Шапка сайту (десктоп + чисте CSS бургер-меню для мобільних) -->
+    <!-- Шапка: десктоп-версія + мобільне бургер-меню без JS -->
     <header class="site-header">
         <div class="header-inner">
-            <a href="../../index.html" class="brand-back">← Портфоліо</a>
+            <div class="header-back-links" aria-label="Навігація портфоліо">
+                <a href="../../pages/labs.html" class="brand-back">← Лабораторні</a>
+                <a href="../../pages/practices.html" class="brand-back">← Практичні</a>
+                <a href="../../index.html" class="brand-back">На головну</a>
+            </div>
 
-            <input type="checkbox" id="menu-toggle" class="menu-toggle" aria-label="Відкрити меню навігації">
-            <label for="menu-toggle" class="burger" aria-hidden="true">
+            <input type="checkbox" id="menu-toggle" class="menu-toggle" aria-label="Відкрити або закрити меню навігації">
+            <label for="menu-toggle" class="burger" aria-label="Меню">
                 <span></span>
                 <span></span>
                 <span></span>
             </label>
+            <label for="menu-toggle" class="nav-backdrop" aria-hidden="true"></label>
 
-            <nav class="site-nav" aria-label="Основна навігація">
+            <nav class="site-nav" aria-label="Навігація по сторінці">
                 <a href="#works" class="nav-link">Роботи</a>
                 <a href="#posts" class="nav-link">Записи</a>
-                <a href="#contact" class="nav-link">Контакти</a>
+                <a href="#contacts" class="nav-link">Контакти</a>
+                <span class="nav-mobile-divider" aria-hidden="true"></span>
+                <a href="../../pages/labs.html" class="nav-link nav-link--mobile-only">← Лабораторні</a>
+                <a href="../../pages/practices.html" class="nav-link nav-link--mobile-only">← Практичні</a>
+                <a href="../../index.html" class="nav-link nav-link--mobile-only">На головну</a>
             </nav>
         </div>
     </header>
 
     <main>
-        <!-- Секція 1: Hero -->
-        <section class="hero" aria-label="Про мене">
+        <!-- Hero-секція (на мобілці: аватар зверху, текст по центру) -->
+        <section class="hero" aria-labelledby="hero-title">
             <div class="container hero-inner">
                 <div class="hero-content">
-                    <h1 class="hero-title">Привіт, я Данило,<br>студент ДУІКТ</h1>
+                    <h1 id="hero-title" class="hero-title">Привіт, я Данило,<br>Frontend-розробник</h1>
                     <p class="hero-text">
-                        Вивчаю сучасну веброзробку в Державному університеті інформаційно-комунікаційних технологій. Створюю чисті адаптивні інтерфейси на HTML5 і CSS3, практикувався з Flexbox, CSS Grid та версткою за макетами Figma.
+                        Студент ДУІКТ, який вивчає сучасну веброзробку: семантичний HTML5, адаптивну верстку за макетами Figma, CSS-анімації, методологію BEM та препроцесор SCSS. Цю сторінку оновлено в межах ЛР №8 під планшети та мобільні пристрої.
                     </p>
                     <a href="#works" class="btn-primary">Переглянути роботи</a>
                 </div>
 
-                <!-- Аватарка з офсетним блакитним колом як у шаблоні (SVG-заглушка) -->
-                <div class="hero-avatar-wrap">
-                    <div class="hero-avatar" role="img" aria-label="Ілюстрований аватар Данила Вальчука">
-                        <svg viewBox="0 0 243 243" width="243" height="243" aria-hidden="true">
-                            <defs>
-                                <linearGradient id="avatarBg" x1="0%" y1="0%" x2="100%" y2="100%">
-                                    <stop offset="0%" stop-color="#DCEEF6"/>
-                                    <stop offset="100%" stop-color="#BDDCEB"/>
-                                </linearGradient>
-                            </defs>
-                            <rect width="243" height="243" fill="url(#avatarBg)"/>
-                            <!-- Легкі декоративні елементи на фоні -->
-                            <circle cx="48" cy="54" r="10" fill="#FFFFFF" opacity="0.45"/>
-                            <circle cx="198" cy="70" r="16" fill="#FFFFFF" opacity="0.35"/>
-                            <path d="M22 178 h18 M194 42 l12 12 M206 42 l-12 12" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round" opacity="0.55"/>
-                            <!-- Плечі / худі -->
-                            <path d="M40 243 C44 190, 74 166, 121.5 166 C169 166, 199 190, 203 243 Z" fill="#21243D"/>
-                            <path d="M98 168 L121.5 196 L145 168 Z" fill="#EDF7FA" opacity="0.9"/>
-                            <path d="M108 190 L108 228 M135 190 L135 228" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" opacity="0.55"/>
-                            <!-- Шия -->
-                            <rect x="106" y="138" width="31" height="34" rx="14" fill="#F0CBB4"/>
-                            <!-- Навушники (дужка) -->
-                            <path d="M77 104 C77 66, 166 66, 166 104" fill="none" stroke="#142850" stroke-width="9" stroke-linecap="round"/>
-                            <!-- Вуха -->
-                            <circle cx="81" cy="112" r="10" fill="#F0CBB4"/>
-                            <circle cx="162" cy="112" r="10" fill="#F0CBB4"/>
-                            <!-- Голова -->
-                            <rect x="82" y="68" width="79" height="86" rx="38" fill="#F7DBC7"/>
-                            <!-- Волосся -->
-                            <path d="M79 102 C78 65, 97 50, 124 52 C148 54, 165 68, 164 102 C156 84, 144 74, 124 76 C104 78, 88 86, 79 102 Z" fill="#21243D"/>
-                            <path d="M84 74 C98 58, 134 54, 154 70" fill="none" stroke="#363B61" stroke-width="6" stroke-linecap="round"/>
-                            <!-- Очі та усмішка -->
-                            <circle cx="105" cy="110" r="4.2" fill="#21243D"/>
-                            <circle cx="138" cy="110" r="4.2" fill="#21243D"/>
-                            <path d="M97 98 Q105 94 113 98" fill="none" stroke="#21243D" stroke-width="3" stroke-linecap="round"/>
-                            <path d="M130 98 Q138 94 146 98" fill="none" stroke="#21243D" stroke-width="3" stroke-linecap="round"/>
-                            <path d="M108 131 Q121.5 141 135 131" fill="none" stroke="#21243D" stroke-width="3.2" stroke-linecap="round"/>
-                            <!-- Чаші навушників з акцентом #FF6464 -->
-                            <rect x="69" y="96" width="16" height="32" rx="8" fill="#FF6464"/>
-                            <rect x="158" y="96" width="16" height="32" rx="8" fill="#FF6464"/>
-                            <!-- Маленький бейдж коду -->
-                            <text x="121.5" y="226" text-anchor="middle" fill="#00A8CC" font-family="monospace" font-size="18" font-weight="700">&lt;/&gt;</text>
-                        </svg>
-                    </div>
+                <div class="hero-avatar">
+                    <svg viewBox="0 0 243 243" width="243" height="243" aria-hidden="true">
+                        <defs>
+                            <linearGradient id="avBg" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" stop-color="#142850"/>
+                                <stop offset="100%" stop-color="#21243D"/>
+                            </linearGradient>
+                        </defs>
+                        <rect width="243" height="243" fill="url(#avBg)"/>
+                        <circle cx="195" cy="52" r="42" fill="#FF6464" opacity="0.22"/>
+                        <circle cx="48" cy="196" r="54" fill="#00A8CC" opacity="0.2"/>
+                        <path d="M56 232 C56 178 90 156 121.5 156 C153 156 187 178 187 232 Z" fill="#EDF7FA" opacity="0.92"/>
+                        <circle cx="121.5" cy="108" r="36" fill="#EDF7FA" opacity="0.95"/>
+                        <text x="121.5" y="118" text-anchor="middle" fill="#142850" font-family="Heebo, sans-serif" font-size="28" font-weight="700">ДВ</text>
+                        <rect x="64" y="182" width="115" height="28" rx="14" fill="#FF6464"/>
+                        <text x="121.5" y="200" text-anchor="middle" fill="#FFFFFF" font-family="Heebo, sans-serif" font-size="12" font-weight="700">HTML · CSS · JS</text>
+                    </svg>
                 </div>
             </div>
         </section>
 
-        <!-- Секція 2: Останні записи (Recent posts) -->
-        <section id="posts" class="recent-posts" aria-labelledby="posts-heading">
+        <!-- Останні записи (Recent Posts) -->
+        <section id="posts" class="recent-posts" aria-labelledby="posts-title">
             <div class="container">
-                <div class="section-head">
-                    <h2 id="posts-heading" class="section-title">Останні записи</h2>
-                    <a href="../../pages/labs.html" class="view-all-link">Усі роботи</a>
+                <div class="section-header">
+                    <h2 id="posts-title" class="section-title">Останні записи</h2>
+                    <a href="../../pages/labs.html" class="section-link">Усі роботи</a>
                 </div>
 
                 <div class="posts-grid">
                     <article class="post-card">
-                        <h3 class="post-title">Адаптивна сітка на Flexbox: досвід копіювання YouTube</h3>
+                        <h3 class="post-title">Адаптивна верстка за макетом Figma: Desktop і Mobile</h3>
                         <p class="post-meta">
-                            <span>ЛР / ПР №3</span>
-                            <span class="meta-divider" aria-hidden="true">|</span>
-                            <span>Flexbox, Темна тема</span>
+                            <span>Грудень 2026</span>
+                            <span class="post-sep" aria-hidden="true">|</span>
+                            <span>ЛР №5 та №8</span>
                         </p>
-                        <p class="post-excerpt">
-                            Розібрався з багаторівневим вирівнюванням шапки, бічної панелі та карток відео без фіксованих відступів. Темна палітра й гнучке перенесення елементів допомогли повторити структуру реального сервісу.
+                        <p class="post-text">
+                            Перенесення макету Portfolio UI на HTML5 і CSS3 із плавними брейкпоінтами для ПК, планшетів і смартфонів (від 320px) та анімованим бургер-меню на чистому CSS.
                         </p>
                     </article>
 
                     <article class="post-card">
-                        <h3 class="post-title">Точне позиціонування елементів засобами CSS Grid</h3>
+                        <h3 class="post-title">Анімації steps(4), методологія BEM і препроцесор SCSS</h3>
                         <p class="post-meta">
-                            <span>ЛР / ПР №4</span>
-                            <span class="meta-divider" aria-hidden="true">|</span>
-                            <span>CSS Grid, UI-стани</span>
+                            <span>Грудень 2026</span>
+                            <span class="post-sep" aria-hidden="true">|</span>
+                            <span>ЛР №6 та №7</span>
                         </p>
-                        <p class="post-excerpt">
-                            Застосував єдину сітку для побудови 104-клавішної клавіатури та тижневого планера Weekly Plan. Закріпив роботу з пропорціями fr, об’єднаннями рядків і колонок та стилізацією станів hover, active і focus-visible.
+                        <p class="post-text">
+                            Практика багатошарового паралаксу зі спрайтами покемонів, а також ізольована новорічна 3D-листівка зі змінними, міксинами та розбивкою стилів по BEM-блоках.
                         </p>
                     </article>
                 </div>
             </div>
         </section>
 
-        <!-- Секція 3: Вибрані роботи (Featured works) -->
-        <section id="works" class="featured-works" aria-labelledby="works-heading">
+        <!-- Вибрані роботи (Featured Works) -->
+        <section id="works" class="featured-works" aria-labelledby="works-title">
             <div class="container">
-                <h2 id="works-heading" class="section-title section-title--works">Вибрані роботи</h2>
+                <div class="section-header">
+                    <h2 id="works-title" class="section-title">Вибрані роботи</h2>
+                </div>
 
                 <div class="works-list">
-                    <!-- Робота 1: YouTube Clone -->
+                    <!-- ЛР №7 -->
                     <article class="work-item">
-                        <a href="../lab-3/lab3.html" class="work-thumb" aria-label="Відкрити копію головної сторінки YouTube">
-                            <svg viewBox="0 0 246 180" width="246" height="180" aria-hidden="true">
-                                <rect width="246" height="180" fill="#0F0F0F"/>
-                                <!-- Шапка -->
-                                <rect x="12" y="10" width="18" height="12" rx="3" fill="#FF0000"/>
-                                <polygon points="19,13 19,19 24,16" fill="#FFFFFF"/>
-                                <rect x="34" y="13" width="28" height="6" rx="2" fill="#E5E5E5"/>
-                                <rect x="78" y="9" width="96" height="14" rx="7" fill="#222222" stroke="#3A3A3A" stroke-width="1"/>
-                                <circle cx="226" cy="16" r="7" fill="#3EA6FF"/>
-                                <!-- Бічне меню -->
-                                <rect x="10" y="34" width="32" height="6" rx="2" fill="#303030"/>
-                                <rect x="10" y="48" width="26" height="5" rx="2" fill="#262626"/>
-                                <rect x="10" y="60" width="30" height="5" rx="2" fill="#262626"/>
-                                <rect x="10" y="72" width="24" height="5" rx="2" fill="#262626"/>
-                                <rect x="10" y="88" width="28" height="5" rx="2" fill="#1F1F1F"/>
-                                <rect x="10" y="100" width="22" height="5" rx="2" fill="#1F1F1F"/>
-                                <!-- Чіпи категорій -->
-                                <rect x="52" y="32" width="26" height="12" rx="4" fill="#F1F1F1"/>
-                                <rect x="83" y="32" width="32" height="12" rx="4" fill="#272727"/>
-                                <rect x="120" y="32" width="28" height="12" rx="4" fill="#272727"/>
-                                <rect x="153" y="32" width="36" height="12" rx="4" fill="#272727"/>
-                                <rect x="194" y="32" width="38" height="12" rx="4" fill="#272727"/>
-                                <!-- Сітка карток відео 3×2 -->
-                                <rect x="52" y="52" width="56" height="34" rx="4" fill="#1E3A5F"/>
-                                <rect x="88" y="74" width="16" height="8" rx="2" fill="#000000" opacity="0.75"/>
-                                <circle cx="58" cy="95" r="5" fill="#FF6464"/>
-                                <rect x="67" y="91" width="38" height="4" rx="1.5" fill="#D4D4D4"/>
-                                <rect x="67" y="98" width="26" height="3" rx="1" fill="#737373"/>
-
-                                <rect x="116" y="52" width="56" height="34" rx="4" fill="#3B2F63"/>
-                                <rect x="152" y="74" width="16" height="8" rx="2" fill="#000000" opacity="0.75"/>
-                                <circle cx="122" cy="95" r="5" fill="#00A8CC"/>
-                                <rect x="131" y="91" width="38" height="4" rx="1.5" fill="#D4D4D4"/>
-                                <rect x="131" y="98" width="24" height="3" rx="1" fill="#737373"/>
-
-                                <rect x="180" y="52" width="56" height="34" rx="4" fill="#1E4D40"/>
-                                <rect x="216" y="74" width="16" height="8" rx="2" fill="#000000" opacity="0.75"/>
-                                <circle cx="186" cy="95" r="5" fill="#FBBF24"/>
-                                <rect x="195" y="91" width="36" height="4" rx="1.5" fill="#D4D4D4"/>
-                                <rect x="195" y="98" width="28" height="3" rx="1" fill="#737373"/>
-
-                                <rect x="52" y="114" width="56" height="34" rx="4" fill="#5A2A27"/>
-                                <circle cx="58" cy="157" r="5" fill="#A78BFA"/>
-                                <rect x="67" y="153" width="36" height="4" rx="1.5" fill="#D4D4D4"/>
-                                <rect x="67" y="160" width="24" height="3" rx="1" fill="#737373"/>
-
-                                <rect x="116" y="114" width="56" height="34" rx="4" fill="#2A3B4C"/>
-                                <circle cx="122" cy="157" r="5" fill="#34D399"/>
-                                <rect x="131" y="153" width="40" height="4" rx="1.5" fill="#D4D4D4"/>
-                                <rect x="131" y="160" width="26" height="3" rx="1" fill="#737373"/>
-
-                                <rect x="180" y="114" width="56" height="34" rx="4" fill="#4A3728"/>
-                                <circle cx="186" cy="157" r="5" fill="#60A5FA"/>
-                                <rect x="195" y="153" width="34" height="4" rx="1.5" fill="#D4D4D4"/>
-                                <rect x="195" y="160" width="22" height="3" rx="1" fill="#737373"/>
-                            </svg>
-                        </a>
-
-                        <div class="work-content">
-                            <h3 class="work-title">
-                                <a href="../lab-3/lab3.html">Головна сторінка YouTube на FlexBox</a>
-                            </h3>
-                            <div class="work-meta">
-                                <span class="work-year">2026</span>
-                                <span class="work-category">ЛР / ПР №3 · Flexbox</span>
-                            </div>
-                            <p class="work-text">
-                                Адаптивна копія структури головної сторінки YouTube у темній темі. Реалізовано шапку з пошуком, бокову панель навігації, стрічку категорій та гнучку сітку відеокарток на чистому FlexBox.
-                            </p>
-                        </div>
-                    </article>
-
-                    <!-- Робота 2: Fullsize 104 Keyboard -->
-                    <article class="work-item">
-                        <a href="../../practices/practice-4/practice-4.html" class="work-thumb" aria-label="Відкрити повнорозмірну клавіатуру на CSS Grid">
-                            <svg viewBox="0 0 246 180" width="246" height="180" aria-hidden="true">
+                        <a href="../lab-7/lab7.html" class="work-thumb" aria-label="Відкрити Лабораторну роботу №7">
+                            <svg viewBox="0 0 246 180" width="246" height="180" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
                                 <defs>
-                                    <linearGradient id="kbBg" x1="0%" y1="0%" x2="0%" y2="100%">
-                                        <stop offset="0%" stop-color="#EEF2F6"/>
-                                        <stop offset="100%" stop-color="#CBD5E1"/>
+                                    <linearGradient id="nyBg" x1="0%" y1="0%" x2="0%" y2="100%">
+                                        <stop offset="0%" stop-color="#081523"/>
+                                        <stop offset="100%" stop-color="#153642"/>
                                     </linearGradient>
                                 </defs>
-                                <rect width="246" height="180" fill="url(#kbBg)"/>
-                                <!-- Кабель -->
-                                <path d="M126 52 C126 30, 148 26, 160 36 C172 46, 184 36, 192 22" fill="none" stroke="#858C99" stroke-width="5" stroke-linecap="round"/>
-                                <!-- Корпус + нижня 3D-тінь -->
-                                <rect x="14" y="54" width="218" height="90" rx="14" fill="#7B8290"/>
-                                <rect x="14" y="48" width="218" height="88" rx="14" fill="#BFC5D0" stroke="#6F7683" stroke-width="1.5"/>
-                                <!-- Верхня панель -->
-                                <rect x="24" y="57" width="198" height="18" rx="4" fill="#DCE1E9"/>
-                                <!-- Esc (червона) -->
-                                <rect x="27" y="60" width="11" height="12" rx="2" fill="#EF4444"/>
-                                <!-- F-блоки -->
-                                <rect x="46" y="60" width="32" height="12" rx="2" fill="#FFFFFF" stroke="#9AA3B2" stroke-width="0.6"/>
-                                <rect x="83" y="60" width="32" height="12" rx="2" fill="#FFFFFF" stroke="#9AA3B2" stroke-width="0.6"/>
-                                <rect x="120" y="60" width="32" height="12" rx="2" fill="#FFFFFF" stroke="#9AA3B2" stroke-width="0.6"/>
-                                <!-- SysRq -->
-                                <rect x="158" y="60" width="24" height="12" rx="2" fill="#FFFFFF" stroke="#9AA3B2" stroke-width="0.6"/>
-                                <!-- LED індикатори -->
-                                <circle cx="195" cy="66" r="2.6" fill="#FBBF24"/>
-                                <circle cx="205" cy="66" r="2.6" fill="#64748B"/>
-                                <circle cx="215" cy="66" r="2.6" fill="#64748B"/>
-                                <!-- Основний лоток -->
-                                <rect x="24" y="80" width="128" height="49" rx="4" fill="#6A717E"/>
-                                <rect x="27" y="83" width="122" height="7" rx="1.5" fill="#F8FAFC"/>
-                                <rect x="27" y="92" width="122" height="7" rx="1.5" fill="#FFFFFF"/>
-                                <rect x="27" y="101" width="102" height="7" rx="1.5" fill="#FFFFFF"/>
-                                <rect x="131" y="101" width="18" height="7" rx="1.5" fill="#2563EB"/>
-                                <rect x="27" y="110" width="122" height="7" rx="1.5" fill="#FFFFFF"/>
-                                <rect x="27" y="119" width="26" height="7" rx="1.5" fill="#DCE3EC"/>
-                                <rect x="55" y="119" width="56" height="7" rx="1.5" fill="#FFFFFF"/>
-                                <rect x="113" y="119" width="36" height="7" rx="1.5" fill="#DCE3EC"/>
-                                <!-- Блок стрілок -->
-                                <rect x="157" y="80" width="27" height="19" rx="3" fill="#6A717E"/>
-                                <rect x="160" y="83" width="21" height="13" rx="1.5" fill="#FFFFFF"/>
-                                <rect x="166" y="109" width="9" height="9" rx="2" fill="#FFFFFF" stroke="#6A717E" stroke-width="1"/>
-                                <rect x="157" y="119" width="27" height="10" rx="2" fill="#FFFFFF" stroke="#6A717E" stroke-width="1"/>
-                                <!-- NumPad -->
-                                <rect x="189" y="80" width="33" height="49" rx="4" fill="#6A717E"/>
-                                <rect x="192" y="83" width="8" height="7" rx="1.5" fill="#FDE68A"/>
-                                <rect x="202" y="83" width="17" height="7" rx="1.5" fill="#DCE3EC"/>
-                                <rect x="192" y="92" width="19" height="16" rx="1.5" fill="#FFFFFF"/>
-                                <rect x="213" y="92" width="6" height="16" rx="1.5" fill="#DCE3EC"/>
-                                <rect x="192" y="110" width="19" height="16" rx="1.5" fill="#FFFFFF"/>
-                                <rect x="213" y="110" width="6" height="16" rx="1.5" fill="#2563EB"/>
-                                <!-- Підпис знизу -->
-                                <text x="123" y="164" text-anchor="middle" fill="#475569" font-family="sans-serif" font-size="10" font-weight="700" letter-spacing="1.2">CSS GRID · 104 KEYS</text>
+                                <rect width="246" height="180" fill="url(#nyBg)"/>
+                                <circle cx="24" cy="36" r="2.2" fill="#F4F1EA" opacity="0.7"/>
+                                <circle cx="52" cy="64" r="1.6" fill="#F4F1EA" opacity="0.5"/>
+                                <circle cx="212" cy="48" r="2.4" fill="#F4F1EA" opacity="0.75"/>
+                                <circle cx="194" cy="112" r="1.8" fill="#F4F1EA" opacity="0.6"/>
+                                <circle cx="38" cy="138" r="2" fill="#F4F1EA" opacity="0.55"/>
+                                <circle cx="222" cy="144" r="1.6" fill="#F4F1EA" opacity="0.5"/>
+                                <path d="M0 10 Q60 22 123 10 T246 10" fill="none" stroke="#FFFFFF" stroke-width="1" opacity="0.28"/>
+                                <circle cx="28" cy="14" r="3.2" fill="#F6C453"/>
+                                <circle cx="68" cy="15" r="3.2" fill="#D94350"/>
+                                <circle cx="110" cy="12" r="3.2" fill="#34D399"/>
+                                <circle cx="154" cy="11" r="3.2" fill="#7DD3FC"/>
+                                <circle cx="196" cy="14" r="3.2" fill="#F6C453"/>
+                                <circle cx="228" cy="12" r="3.2" fill="#D94350"/>
+                                <rect x="66" y="26" width="114" height="132" rx="10" fill="#10362B" stroke="#F6C453" stroke-width="1.5"/>
+                                <rect x="72" y="32" width="102" height="120" rx="6" fill="none" stroke="#F6C453" stroke-width="0.8" opacity="0.5"/>
+                                <polygon points="123,46 125.6,52.2 132,52.8 127,57 128.5,63.2 123,59.8 117.5,63.2 119,57 114,52.8 120.4,52.2" fill="#F6C453"/>
+                                <path d="M123 58 L98 92 Q123 98 148 92 Z" fill="#2D7D63"/>
+                                <path d="M123 76 L88 118 Q123 125 158 118 Z" fill="#1B5644"/>
+                                <rect x="117" y="120" width="12" height="12" rx="2" fill="#5A3921"/>
+                                <circle cx="114" cy="84" r="2.5" fill="#E04F5F"/>
+                                <circle cx="134" cy="86" r="2.5" fill="#FFE89E"/>
+                                <circle cx="106" cy="108" r="2.8" fill="#7DD3FC"/>
+                                <circle cx="126" cy="104" r="2.8" fill="#F6C453"/>
+                                <circle cx="142" cy="110" r="2.8" fill="#E04F5F"/>
+                                <rect x="94" y="136" width="58" height="14" rx="7" fill="#D94350"/>
+                                <text x="123" y="146" text-anchor="middle" fill="#FFFAF0" font-family="sans-serif" font-size="8" font-weight="700">2027</text>
                             </svg>
                         </a>
-
-                        <div class="work-content">
+                        <div class="work-body">
                             <h3 class="work-title">
-                                <a href="../../practices/practice-4/practice-4.html">Fullsize клавіатура (104 клавіші)</a>
+                                <a href="../lab-7/lab7.html">Новорічна листівка 2027</a>
                             </h3>
                             <div class="work-meta">
                                 <span class="work-year">2026</span>
-                                <span class="work-category">ПР №4 · CSS Grid, Аудіо</span>
+                                <span class="work-category">BEM · SCSS · CSS 3D</span>
                             </div>
                             <p class="work-text">
-                                Повнорозмірна клавіатура на CSS Grid із кастомними шрифтами (Space Grotesk та JetBrains Mono), 3D-тінями, окремими стилями станів (:hover, :active, :focus-visible, :disabled) та синтезом звуку натискання через Web Audio API.
+                                Ізольований святковий сайт-листівка зі змінними та міксинами в SCSS, поділом по BEM-блоках, снігопадом, гірляндою й 3D-відкриттям без JavaScript.
                             </p>
                         </div>
                     </article>
 
-                    <!-- Робота 3: Weekly Plan -->
+                    <!-- ЛР №6 / ПР №6 -->
                     <article class="work-item">
-                        <a href="../lab-4/lab4.html" class="work-thumb" aria-label="Відкрити тижневий планер Weekly Plan">
-                            <svg viewBox="0 0 246 180" width="246" height="180" aria-hidden="true">
-                                <rect width="246" height="180" fill="#EBEDF0"/>
-                                <!-- Зовнішня сіра рамка аркуша -->
-                                <rect x="14" y="14" width="218" height="152" fill="#C9C9C9"/>
-                                <rect x="18" y="18" width="210" height="144" fill="#FFFFFF"/>
-                                <!-- Шапка планера -->
-                                <rect x="24" y="24" width="54" height="12" rx="1" fill="#3E3E3E"/>
-                                <line x1="88" y1="34" x2="128" y2="34" stroke="#BDBDBD" stroke-width="1.5"/>
-                                <line x1="138" y1="34" x2="180" y2="34" stroke="#BDBDBD" stroke-width="1.5"/>
-                                <rect x="215" y="24" width="5" height="5" fill="#FFFFFF" stroke="#BDBDBD" stroke-width="1"/>
-                                <rect x="215" y="32" width="5" height="5" fill="#FFFFFF" stroke="#BDBDBD" stroke-width="1"/>
-                                <!-- Головна лінія під шапкою -->
-                                <line x1="18" y1="42" x2="228" y2="42" stroke="#949494" stroke-width="2"/>
-                                <!-- Вертикальні ділення 4 колонок -->
-                                <line x1="76" y1="42" x2="76" y2="154" stroke="#949494" stroke-width="2"/>
-                                <line x1="127" y1="42" x2="127" y2="154" stroke="#949494" stroke-width="2"/>
-                                <line x1="178" y1="42" x2="178" y2="154" stroke="#949494" stroke-width="2"/>
-                                <!-- Горизонтальна лінія між рядами днів -->
-                                <line x1="76" y1="106" x2="228" y2="106" stroke="#949494" stroke-width="2"/>
-                                <!-- Розділення Saturday / Sunday -->
-                                <line x1="178" y1="130" x2="228" y2="130" stroke="#949494" stroke-width="2"/>
-                                <!-- Маленькі трикутники на стиках -->
-                                <polygon points="76,42 84,42 76,50" fill="#949494"/>
-                                <polygon points="122,42 132,42 127,49" fill="#949494"/>
-                                <polygon points="173,42 183,42 178,49" fill="#949494"/>
-                                <polygon points="76,106 84,106 76,114" fill="#949494"/>
-                                <polygon points="122,106 132,106 127,113" fill="#949494"/>
-                                <polygon points="173,106 183,106 178,113" fill="#949494"/>
-                                <!-- Чекбокси і лінії у TO DO -->
-                                <rect x="24" y="54" width="5" height="5" fill="#3E3E3E"/>
-                                <line x1="24" y1="62" x2="70" y2="62" stroke="#BDBDBD" stroke-width="1"/>
-                                <rect x="24" y="67" width="5" height="5" fill="none" stroke="#BDBDBD" stroke-width="1"/>
-                                <line x1="24" y1="75" x2="70" y2="75" stroke="#BDBDBD" stroke-width="1"/>
-                                <rect x="24" y="80" width="5" height="5" fill="none" stroke="#BDBDBD" stroke-width="1"/>
-                                <line x1="24" y1="88" x2="70" y2="88" stroke="#BDBDBD" stroke-width="1"/>
-                                <rect x="24" y="96" width="5" height="5" fill="#3E3E3E"/>
-                                <line x1="24" y1="104" x2="70" y2="104" stroke="#BDBDBD" stroke-width="1"/>
-                                <rect x="24" y="109" width="5" height="5" fill="none" stroke="#BDBDBD" stroke-width="1"/>
-                                <line x1="24" y1="117" x2="70" y2="117" stroke="#BDBDBD" stroke-width="1"/>
-                                <rect x="24" y="122" width="5" height="5" fill="none" stroke="#BDBDBD" stroke-width="1"/>
-                                <line x1="24" y1="130" x2="70" y2="130" stroke="#BDBDBD" stroke-width="1"/>
-                                <rect x="24" y="135" width="5" height="5" fill="none" stroke="#BDBDBD" stroke-width="1"/>
-                                <line x1="24" y1="143" x2="70" y2="143" stroke="#BDBDBD" stroke-width="1"/>
-                                <!-- Заголовки днів -->
-                                <rect x="92" y="48" width="20" height="3.5" rx="1" fill="#6E6E6E"/>
-                                <rect x="142" y="48" width="22" height="3.5" rx="1" fill="#6E6E6E"/>
-                                <rect x="190" y="48" width="26" height="3.5" rx="1" fill="#6E6E6E"/>
-                                <rect x="91" y="112" width="22" height="3.5" rx="1" fill="#6E6E6E"/>
-                                <rect x="145" y="112" width="16" height="3.5" rx="1" fill="#6E6E6E"/>
-                                <rect x="192" y="112" width="22" height="3.5" rx="1" fill="#6E6E6E"/>
-                                <rect x="194" y="136" width="18" height="3.5" rx="1" fill="#6E6E6E"/>
-                                <!-- Нижня сіра планка -->
-                                <rect x="18" y="154" width="210" height="8" fill="#949494"/>
+                        <a href="../lab-6/lab6.html" class="work-thumb" aria-label="Відкрити Лабораторну роботу №6">
+                            <svg viewBox="0 0 246 180" width="246" height="180" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+                                <defs>
+                                    <linearGradient id="rtSky" x1="0%" y1="0%" x2="0%" y2="100%">
+                                        <stop offset="0%" stop-color="#090E24"/>
+                                        <stop offset="55%" stop-color="#1E3A6D"/>
+                                        <stop offset="100%" stop-color="#38BDF8"/>
+                                    </linearGradient>
+                                </defs>
+                                <rect width="246" height="180" fill="url(#rtSky)"/>
+                                <circle cx="28" cy="24" r="1.4" fill="#FFFFFF" opacity="0.9"/>
+                                <circle cx="72" cy="32" r="1.2" fill="#FDE68A" opacity="0.8"/>
+                                <circle cx="124" cy="18" r="1.5" fill="#FFFFFF" opacity="0.85"/>
+                                <circle cx="156" cy="38" r="1.1" fill="#E0F2FE" opacity="0.8"/>
+                                <circle cx="196" cy="36" r="18" fill="#E2E8F0"/>
+                                <circle cx="204" cy="32" r="15" fill="#13254D" opacity="0.22"/>
+                                <rect x="24" y="48" width="44" height="10" rx="5" fill="#FFFFFF" opacity="0.65"/>
+                                <rect x="34" y="41" width="24" height="10" rx="5" fill="#FFFFFF" opacity="0.65"/>
+                                <rect x="116" y="58" width="52" height="10" rx="5" fill="#FFFFFF" opacity="0.5"/>
+                                <path d="M0 120 L38 74 L76 112 L120 62 L166 110 L210 72 L246 116 V142 H0 Z" fill="#5D7FA8"/>
+                                <path d="M120 62 L106 80 L114 78 L120 84 L128 77 L136 80 Z" fill="#E8F3FA" opacity="0.9"/>
+                                <path d="M0 128 Q60 100 124 122 T246 124 V146 H0 Z" fill="#2D7559"/>
+                                <rect x="0" y="132" width="246" height="10" fill="#469E56"/>
+                                <rect x="0" y="142" width="246" height="38" fill="#D4A96A"/>
+                                <rect x="0" y="142" width="246" height="5" fill="#E3BE86"/>
+                                <rect x="0" y="166" width="246" height="14" fill="#B88B4E"/>
+                                <g transform="translate(184,126)">
+                                    <circle cx="14" cy="14" r="11" fill="#FFFFFF" stroke="#1E293B" stroke-width="2"/>
+                                    <path d="M3 14 A11 11 0 0 1 25 14 Z" fill="#EF4444"/>
+                                    <rect x="3" y="12.5" width="22" height="3" fill="#1E293B"/>
+                                    <circle cx="14" cy="14" r="4" fill="#1E293B"/>
+                                    <circle cx="14" cy="14" r="2" fill="#FFFFFF"/>
+                                </g>
+                                <circle cx="72" cy="126" r="22" fill="none" stroke="#FACC15" stroke-width="2.2" opacity="0.7"/>
+                                <ellipse cx="72" cy="148" rx="18" ry="4" fill="#0F172A" opacity="0.35"/>
+                                <circle cx="72" cy="124" r="11" fill="#FACC15"/>
+                                <polygon points="62,117 57,103 68,113" fill="#FACC15"/>
+                                <polygon points="82,117 87,103 76,113" fill="#FACC15"/>
+                                <circle cx="67" cy="123" r="1.8" fill="#1E293B"/>
+                                <circle cx="77" cy="123" r="1.8" fill="#1E293B"/>
+                                <circle cx="64" cy="127" r="2.2" fill="#EF4444" opacity="0.8"/>
+                                <circle cx="80" cy="127" r="2.2" fill="#EF4444" opacity="0.8"/>
+                                <path d="M58 134 L48 124 L54 122 L46 112" fill="none" stroke="#FDE047" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                                <rect x="10" y="10" width="60" height="16" rx="4" fill="#0F172A" opacity="0.72"/>
+                                <text x="40" y="21" text-anchor="middle" fill="#FACC15" font-family="monospace" font-size="8" font-weight="700">ROUTE 06</text>
                             </svg>
                         </a>
-
-                        <div class="work-content">
+                        <div class="work-body">
                             <h3 class="work-title">
-                                <a href="../lab-4/lab4.html">Тижневий планер Weekly Plan</a>
+                                <a href="../lab-6/lab6.html">Route 06: CSS-спрайти та паралакс</a>
                             </h3>
                             <div class="work-meta">
                                 <span class="work-year">2026</span>
-                                <span class="work-category">ЛР №4 · CSS Grid, Форми</span>
+                                <span class="work-category">CSS Animation · Sprites</span>
                             </div>
                             <p class="work-text">
-                                Мінімалістичний планер, зверстаний точно за сіткою шаблону на єдиному CSS Grid (4 колонки × 5 рядів). Усі чекбокси клікаються й закреслюють виконані завдання, а поля вводу повністю редагуються.
+                                Оригінальна анімована сцена з покемоном, багатошаровим паралаксом, зміною часу доби та інтерактивними режимами бігу, стрибка й спринту на чистому CSS.
+                            </p>
+                        </div>
+                    </article>
+
+                    <!-- ЛР №4 -->
+                    <article class="work-item">
+                        <a href="../lab-4/lab4.html" class="work-thumb" aria-label="Відкрити Лабораторну роботу №4">
+                            <svg viewBox="0 0 246 180" width="246" height="180" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+                                <rect width="246" height="180" fill="#F6F6F3"/>
+                                <rect x="14" y="14" width="218" height="152" rx="6" fill="#FFFFFF" stroke="#222222" stroke-width="1.5"/>
+                                <rect x="14" y="14" width="218" height="26" fill="#F3F3EE"/>
+                                <line x1="14" y1="40" x2="232" y2="40" stroke="#222222" stroke-width="1.5"/>
+                                <text x="24" y="31" fill="#222222" font-family="sans-serif" font-size="11" font-weight="700">WEEKLY PLAN</text>
+                                <rect x="24" y="50" width="54" height="44" fill="#FFFFFF" stroke="#D1D1C8"/>
+                                <rect x="24" y="98" width="54" height="58" fill="#FFFFFF" stroke="#D1D1C8"/>
+                                <rect x="84" y="50" width="68" height="48" fill="#FFFFFF" stroke="#D1D1C8"/>
+                                <rect x="158" y="50" width="64" height="48" fill="#FFFFFF" stroke="#D1D1C8"/>
+                                <rect x="84" y="104" width="68" height="52" fill="#FFFFFF" stroke="#D1D1C8"/>
+                                <rect x="158" y="104" width="64" height="52" fill="#FFFFFF" stroke="#D1D1C8"/>
+                                <rect x="30" y="58" width="32" height="5" rx="2" fill="#222222"/>
+                                <rect x="30" y="68" width="40" height="4" rx="2" fill="#CCCCCC"/>
+                                <rect x="30" y="77" width="36" height="4" rx="2" fill="#CCCCCC"/>
+                                <rect x="90" y="58" width="40" height="5" rx="2" fill="#142850"/>
+                                <rect x="90" y="68" width="52" height="4" rx="2" fill="#D5DBE5"/>
+                                <rect x="90" y="77" width="46" height="4" rx="2" fill="#D5DBE5"/>
+                                <rect x="164" y="58" width="34" height="5" rx="2" fill="#FF6464"/>
+                                <rect x="164" y="68" width="48" height="4" rx="2" fill="#F0D0D0"/>
+                            </svg>
+                        </a>
+                        <div class="work-body">
+                            <h3 class="work-title">
+                                <a href="../lab-4/lab4.html">Планер тижня (Weekly Plan)</a>
+                            </h3>
+                            <div class="work-meta">
+                                <span class="work-year">2026</span>
+                                <span class="work-category">CSS Grid · Print Layout</span>
+                            </div>
+                            <p class="work-text">
+                                Тижневий планер на CSS Grid із полями введення, чекбоксами, блоками цілей і звичок та адаптивною версткою.
+                            </p>
+                        </div>
+                    </article>
+
+                    <!-- ПР №4 -->
+                    <article class="work-item">
+                        <a href="../../practices/practice-4/practice-4.html" class="work-thumb" aria-label="Відкрити Практичну роботу №4">
+                            <svg viewBox="0 0 246 180" width="246" height="180" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+                                <rect width="246" height="180" fill="#EDF7FA"/>
+                                <rect x="16" y="42" width="214" height="96" rx="10" fill="#2A2F3A"/>
+                                <rect x="24" y="52" width="16" height="14" rx="2" fill="#464E5E"/>
+                                <rect x="43" y="52" width="16" height="14" rx="2" fill="#464E5E"/>
+                                <rect x="62" y="52" width="16" height="14" rx="2" fill="#464E5E"/>
+                                <rect x="81" y="52" width="16" height="14" rx="2" fill="#464E5E"/>
+                                <rect x="100" y="52" width="16" height="14" rx="2" fill="#464E5E"/>
+                                <rect x="119" y="52" width="16" height="14" rx="2" fill="#464E5E"/>
+                                <rect x="138" y="52" width="16" height="14" rx="2" fill="#464E5E"/>
+                                <rect x="157" y="52" width="16" height="14" rx="2" fill="#464E5E"/>
+                                <rect x="176" y="52" width="46" height="14" rx="2" fill="#FF6464"/>
+                                <rect x="24" y="70" width="26" height="14" rx="2" fill="#3B4252"/>
+                                <rect x="53" y="70" width="16" height="14" rx="2" fill="#464E5E"/>
+                                <rect x="72" y="70" width="16" height="14" rx="2" fill="#464E5E"/>
+                                <rect x="91" y="70" width="16" height="14" rx="2" fill="#00A8CC"/>
+                                <rect x="110" y="70" width="16" height="14" rx="2" fill="#464E5E"/>
+                                <rect x="129" y="70" width="16" height="14" rx="2" fill="#464E5E"/>
+                                <rect x="148" y="70" width="16" height="14" rx="2" fill="#464E5E"/>
+                                <rect x="167" y="70" width="55" height="14" rx="2" fill="#3B4252"/>
+                                <rect x="24" y="88" width="32" height="14" rx="2" fill="#3B4252"/>
+                                <rect x="59" y="88" width="16" height="14" rx="2" fill="#464E5E"/>
+                                <rect x="78" y="88" width="16" height="14" rx="2" fill="#464E5E"/>
+                                <rect x="97" y="88" width="16" height="14" rx="2" fill="#464E5E"/>
+                                <rect x="116" y="88" width="16" height="14" rx="2" fill="#464E5E"/>
+                                <rect x="135" y="88" width="16" height="14" rx="2" fill="#464E5E"/>
+                                <rect x="154" y="88" width="68" height="14" rx="2" fill="#00A8CC"/>
+                                <rect x="24" y="106" width="28" height="14" rx="2" fill="#3B4252"/>
+                                <rect x="55" y="106" width="110" height="14" rx="2" fill="#464E5E"/>
+                                <rect x="168" y="106" width="54" height="14" rx="2" fill="#3B4252"/>
+                            </svg>
+                        </a>
+                        <div class="work-body">
+                            <h3 class="work-title">
+                                <a href="../../practices/practice-4/practice-4.html">Повнорозмірна клавіатура</a>
+                            </h3>
+                            <div class="work-meta">
+                                <span class="work-year">2026</span>
+                                <span class="work-category">CSS Grid · Flexbox · JS</span>
+                            </div>
+                            <p class="work-text">
+                                Інтерактивна клавіатура з підсвічуванням натискань, реалізована на CSS Grid, Flexbox та JavaScript.
+                            </p>
+                        </div>
+                    </article>
+
+                    <!-- ЛР №3 -->
+                    <article class="work-item">
+                        <a href="../lab-3/lab3.html" class="work-thumb" aria-label="Відкрити Лабораторну роботу №3">
+                            <svg viewBox="0 0 246 180" width="246" height="180" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+                                <rect width="246" height="180" fill="#F9F9F9"/>
+                                <rect width="246" height="28" fill="#FFFFFF"/>
+                                <rect x="12" y="8" width="20" height="12" rx="3" fill="#FF0000"/>
+                                <polygon points="20,11 26,14 20,17" fill="#FFFFFF"/>
+                                <rect x="58" y="7" width="110" height="14" rx="7" fill="#F1F1F1" stroke="#DDDDDD"/>
+                                <rect x="12" y="38" width="38" height="128" rx="4" fill="#FFFFFF"/>
+                                <rect x="60" y="38" width="80" height="48" rx="5" fill="#142850"/>
+                                <rect x="148" y="38" width="86" height="48" rx="5" fill="#21243D"/>
+                                <rect x="60" y="92" width="64" height="6" rx="2" fill="#21243D"/>
+                                <rect x="148" y="92" width="72" height="6" rx="2" fill="#21243D"/>
+                                <rect x="60" y="110" width="80" height="48" rx="5" fill="#00A8CC"/>
+                                <rect x="148" y="110" width="86" height="48" rx="5" fill="#FF6464"/>
+                                <rect x="60" y="162" width="56" height="6" rx="2" fill="#8695A4"/>
+                                <rect x="148" y="162" width="62" height="6" rx="2" fill="#8695A4"/>
+                            </svg>
+                        </a>
+                        <div class="work-body">
+                            <h3 class="work-title">
+                                <a href="../lab-3/lab3.html">Клон інтерфейсу YouTube</a>
+                            </h3>
+                            <div class="work-meta">
+                                <span class="work-year">2026</span>
+                                <span class="work-category">Flexbox · UI Layout</span>
+                            </div>
+                            <p class="work-text">
+                                Макет головної сторінки YouTube із шапкою, пошуком, бічним меню, фільтрами та сіткою відеокарток.
                             </p>
                         </div>
                     </article>
@@ -356,40 +359,35 @@
         </section>
     </main>
 
-    <!-- Футер із соцмережами (контакти) -->
-    <footer id="contact" class="site-footer">
+    <!-- Футер із контактами та посиланнями -->
+    <footer id="contacts" class="site-footer">
         <div class="container">
-            <div class="social-links" aria-label="Посилання для зв'язку">
-                <!-- GitHub -->
-                <a href="https://github.com/st8461633-coder/web-dev-portfolio" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="GitHub репозиторій портфоліо">
-                    <svg viewBox="0 0 24 24" width="30" height="30" fill="currentColor" aria-hidden="true">
-                        <path d="M12 2C6.48 2 2 6.58 2 12.22c0 4.52 2.87 8.35 6.84 9.7.5.1.68-.22.68-.49 0-.24-.01-1.04-.01-1.88-2.78.62-3.37-1.21-3.37-1.21-.45-1.18-1.11-1.49-1.11-1.49-.91-.64.07-.63.07-.63 1 .07 1.53 1.06 1.53 1.06.89 1.56 2.34 1.11 2.91.85.09-.66.35-1.11.63-1.36-2.22-.26-4.56-1.14-4.56-5.08 0-1.12.39-2.04 1.03-2.76-.1-.26-.45-1.31.1-2.73 0 0 .84-.28 2.75 1.05A9.34 9.34 0 0 1 12 6.82c.85 0 1.71.12 2.51.35 1.91-1.33 2.75-1.05 2.75-1.05.55 1.42.2 2.47.1 2.73.64.72 1.03 1.64 1.03 2.76 0 3.95-2.34 4.82-4.57 5.07.36.32.68.94.68 1.9 0 1.37-.01 2.48-.01 2.81 0 .27.18.6.69.49A10.22 10.22 0 0 0 22 12.22C22 6.58 17.52 2 12 2z"/>
+            <div class="social-links" aria-label="Посилання портфоліо">
+                <a href="https://github.com/st8461633-coder/web-dev-portfolio" class="social-link" target="_blank" rel="noopener noreferrer" aria-label="Репозиторій GitHub" title="GitHub">
+                    <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true">
+                        <path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.69-3.88-1.54-3.88-1.54-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.71 1.26 3.37.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.25.45-2.28 1.18-3.08-.12-.29-.51-1.46.11-3.04 0 0 .97-.31 3.16 1.18a10.9 10.9 0 0 1 5.76 0c2.2-1.49 3.16-1.18 3.16-1.18.62 1.58.23 2.75.11 3.04.74.8 1.18 1.83 1.18 3.08 0 4.41-2.69 5.38-5.26 5.67.42.36.78 1.06.78 2.14 0 1.54-.01 2.79-.01 3.17 0 .31.21.68.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/>
                     </svg>
                 </a>
-
-                <!-- Telegram (заглушка) -->
-                <a href="#contact" class="social-link" aria-label="Telegram (додай своє посилання)">
-                    <svg viewBox="0 0 24 24" width="30" height="30" fill="currentColor" aria-hidden="true">
-                        <path d="M21.9 4.6 18.7 19.8c-.2 1.1-.9 1.3-1.8.8l-5-3.7-2.4 2.3c-.3.3-.5.5-1 .5l.4-5.1 9.3-8.4c.4-.4-.1-.6-.6-.2L6.1 13.2 1.2 11.7c-1.1-.3-1.1-1.1.2-1.6L20.5 2.8c.9-.3 1.7.2 1.4 1.8z"/>
+                <a href="../../pages/labs.html" class="social-link" aria-label="Лабораторні роботи" title="Лабораторні">
+                    <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M9 3h6"/>
+                        <path d="M10 3v6.5L5.2 18a2 2 0 0 0 1.7 3h10.2a2 2 0 0 0 1.7-3L14 9.5V3"/>
                     </svg>
                 </a>
-
-                <!-- LinkedIn (заглушка) -->
-                <a href="#contact" class="social-link" aria-label="LinkedIn (додай своє посилання)">
-                    <svg viewBox="0 0 24 24" width="30" height="30" fill="currentColor" aria-hidden="true">
-                        <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/>
+                <a href="../../pages/practices.html" class="social-link" aria-label="Практичні роботи" title="Практичні">
+                    <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <polyline points="16 18 22 12 16 6"/>
+                        <polyline points="8 6 2 12 8 18"/>
                     </svg>
                 </a>
-
-                <!-- Лабораторні / портфоліо -->
-                <a href="../../pages/labs.html" class="social-link" aria-label="Перейти до списку лабораторних робіт">
-                    <svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                        <rect x="3" y="4" width="18" height="16" rx="2"/>
-                        <path d="M3 10h18M8 14h4"/>
+                <a href="../../pages/about.html" class="social-link" aria-label="Про мене" title="Про мене">
+                    <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <circle cx="12" cy="8" r="4"/>
+                        <path d="M4 20c1.6-4 5-6 8-6s6.4 2 8 6"/>
                     </svg>
                 </a>
             </div>
-            <p class="copyright">© 2026 Данило Вальчук · ДУІКТ · ЛР / ПР №5 за макетом Portfolio UI - Web &amp; Mobile</p>
+            <p class="copyright">© 2026 Данило Вальчук · ЛР №5 / №8 · Портфоліо веб-розробки (ДУІКТ)</p>
         </div>
     </footer>
 </body>
