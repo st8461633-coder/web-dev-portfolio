@@ -1,0 +1,81 @@
+/* 1. Перший елемент <li> — жирний шрифт */
+li:first-child {
+    font-weight: bold;
+}
+
+/* 2. Усі елементи <a>, які є останніми дочірніми елементами свого батька — червоний колір */
+a:last-child {
+    color: red;
+}
+
+/* 3. Усі вимкнені (disabled) елементи input — сірий фон */
+input:disabled {
+    background-color: gray;
+}
+
+/* 4. Усі <p>, що є прямими дочірніми елементами <div> — напівжирний шрифт */
+div > p {
+    font-weight: 600;
+}
+
+/* 5. Усі елементи з href, що починається з https — зелений колір */
+a[href^="https"] {
+    color: green;
+}
+
+/* 6. Усі input з type="text" — рамка 1px суцільна синя */
+input[type="text"] {
+    border: 1px solid blue;
+}
+
+/* 7. Перші або останні дочірні <li> — розмір шрифту 24px */
+li:first-child,
+li:last-child {
+    font-size: 24px;
+}
+
+/* 8. Усі <p>, що є нащадками <div> — розмір шрифту 16px */
+div p {
+    font-size: 16px;
+}
+
+/* 9. Усі <input> у стані checked — світло-блакитний фон */
+input:checked {
+    background-color: lightblue;
+    accent-color: lightblue;
+}
+
+/* 10. Усі <a>, що є прямими дочірніми елементами <li> — підкреслення тексту */
+li > a {
+    text-decoration: underline;
+}
+
+/* 11. Парні <li> — жирний шрифт */
+li:nth-child(even) {
+    font-weight: bold;
+}
+
+/* 12. Усі input з type="text", які НЕ disabled — сірий фон */
+input[type="text"]:not(:disabled) {
+    background-color: gray;
+}
+
+/* 13. Усі <p>, які є першими дочірніми елементами свого батька — розмір шрифту 24px */
+p:first-child {
+    font-size: 24px;
+}
+
+/* 14. Елемент <li>, що йде одразу після .special — перекреслений */
+.special + li {
+    text-decoration: line-through;
+}
+
+/* 15. Перша літера кожного <p> — розмір шрифту 36px */
+p::first-letter {
+    font-size: 36px;
+}
+
+/* 16. ::after для кожного <a> із символом ↗ */
+a::after {
+    content: "↗";
+}
