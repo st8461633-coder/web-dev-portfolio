@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ЛР / ПР №6 — CSS Анімація та спрайти Покемонів</title>
+    <!-- Шрифти з підтримкою кирилиці та піксельний акцент для HUD -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&family=Press+Start+2P&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="lab6.css">
+</head>
+<body>
+    <div class="page">
+        <!-- Шапка сторінки портфоліо -->
+        <header class="page-header">
+            <div class="header-text">
+                <p class="eyebrow">Лабораторна / Практична робота №6 · CSS Animation</p>
+                <h1>Мандрівка маршрутом: CSS-спрайти та паралакс</h1>
+            </div>
+            <nav class="header-nav" aria-label="Навігація портфоліо">
+                <a href="../../pages/labs.html" class="back-link">← Лабораторні</a>
+                <a href="../../pages/practices.html" class="back-link">← Практичні</a>
+                <a href="../../index.html" class="back-link">На головну</a>
+            </nav>
+        </header>
+
+        <main class="stage-wrap">
+            <!-- Вся інтерактивність керується на чистому CSS через :checked -->
+            <div class="scene-app">
+                <!-- Перемикачі руху покемона -->
+                <input type="radio" name="action" id="act-run" class="ctrl-input" checked>
+                <input type="radio" name="action" id="act-jump" class="ctrl-input">
+                <input type="radio" name="action" id="act-dash" class="ctrl-input">
+
+                <!-- Перемикачі часу доби -->
+                <input type="radio" name="time" id="time-auto" class="ctrl-input" checked>
+                <input type="radio" name="time" id="time-day" class="ctrl-input">
+                <input type="radio" name="time" id="time-sunset" class="ctrl-input">
+                <input type="radio" name="time" id="time-night" class="ctrl-input">
+
+                <!-- Додаткові перемикачі -->
+                <input type="checkbox" id="toggle-flip" class="ctrl-input">
+                <input type="checkbox" id="toggle-pause" class="ctrl-input">
+
+                <!-- Анімована паралакс-сцена -->
+                <section class="scene" aria-label="Анімована сцена з покемоном">
+                    <!-- Шари неба (гладкий цикл Ранок → День → Захід → Ніч) -->
+                    <div class="sky-layer sky-day" aria-hidden="true"></div>
+                    <div class="sky-layer sky-sunset" aria-hidden="true"></div>
+                    <div class="sky-layer sky-night" aria-hidden="true"></div>
+
+                    <!-- Зорі та метеор -->
+                    <div class="stars-layer" aria-hidden="true"></div>
+                    <div class="shooting-star" aria-hidden="true"></div>
+
+                    <!-- Сонце й Місяць -->
+                    <div class="celestial sun" aria-hidden="true"></div>
+                    <div class="celestial moon" aria-hidden="true"></div>
+
+                    <!-- Хмари (2 шари паралаксу) та птахи (4-кадровий sprite sheet) -->
+                    <div class="parallax-layer clouds-back" aria-hidden="true"></div>
+                    <div class="parallax-layer clouds-front" aria-hidden="true"></div>
+                    <div class="bird bird-1" aria-hidden="true"></div>
+                    <div class="bird bird-2" aria-hidden="true"></div>
+
+                    <!-- Далекі гори, пагорби та кущі (різна швидкість прокрутки) -->
+                    <div class="parallax-layer mountains" aria-hidden="true"></div>
+                    <div class="parallax-layer hills" aria-hidden="true"></div>
+                    <div class="parallax-layer bushes" aria-hidden="true"></div>
+
+                    <!-- Піщана дорога маршруту -->
+                    <div class="parallax-layer road" aria-hidden="true"></div>
+
+                    <!-- Тонування сцени для заходу сонця та ночі -->
+                    <div class="tint-layer warm-tint" aria-hidden="true"></div>
+                    <div class="tint-layer night-tint" aria-hidden="true"></div>
+
+                    <!-- Нічні світлячки -->
+                    <div class="fireflies" aria-hidden="true">
+                        <span class="firefly f1"></span>
+                        <span class="firefly f2"></span>
+                        <span class="firefly f3"></span>
+                        <span class="firefly f4"></span>
+                        <span class="firefly f5"></span>
+                        <span class="firefly f6"></span>
+                    </div>
+
+                    <!-- Покебол (4-кадровий sprite sheet із background-position + steps) -->
+                    <div class="pokeball-actor" aria-hidden="true">
+                        <div class="pokeball-shadow"></div>
+                        <div class="pokeball-sprite"></div>
+                    </div>
+
+                    <!-- Головний персонаж (спрайт з Pokemondb) -->
+                    <div class="pokemon-actor" role="img" aria-label="Анімований спрайт покемона, що рухається дорогою">
+                        <div class="pokemon-shadow"></div>
+                        <div class="speed-ring" aria-hidden="true"></div>
+                        <div class="dust-puff" aria-hidden="true"></div>
+                        <div class="pokemon-motion">
+                            <div class="pokemon-sprite"></div>
+                        </div>
+                    </div>
+
+                    <!-- Компактний HUD зверху сцени -->
+                    <div class="scene-hud">
+                        <span class="hud-badge">ROUTE 06</span>
+                        <span class="hud-badge hud-badge--soft">PURE CSS · SPRITES</span>
+                    </div>
+                </section>
+
+                <!-- Панель керування (працює без JS) -->
+                <div class="controls-panel" aria-label="Керування анімацією">
+                    <div class="ctrl-group">
+                        <span class="ctrl-title">Рух покемона</span>
+                        <div class="ctrl-buttons">
+                            <label for="act-run" class="ctrl-btn">Біг</label>
+                            <label for="act-jump" class="ctrl-btn">Стрибок</label>
+                            <label for="act-dash" class="ctrl-btn">Спринт</label>
+                            <label for="toggle-flip" class="ctrl-btn ctrl-btn--alt">Розвернути ↔</label>
+                        </div>
+                    </div>
+
+                    <div class="ctrl-group">
+                        <span class="ctrl-title">Час доби</span>
+                        <div class="ctrl-buttons">
+                            <label for="time-auto" class="ctrl-btn">Автоцикл</label>
+                            <label for="time-day" class="ctrl-btn">День</label>
+                            <label for="time-sunset" class="ctrl-btn">Захід</label>
+                            <label for="time-night" class="ctrl-btn">Ніч</label>
+                        </div>
+                    </div>
+
+                    <div class="ctrl-group ctrl-group--end">
+                        <span class="ctrl-title">Сцена</span>
+                        <div class="ctrl-buttons">
+                            <label for="toggle-pause" class="ctrl-btn ctrl-btn--pause">
+                                <span class="lbl-pause">Пауза ⏸</span>
+                                <span class="lbl-play">Старт ▶</span>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Коротке пояснення реалізованих технік -->
+            <section class="tech-notes" aria-label="Використані CSS-техніки">
+                <article class="note-card">
+                    <h2>Спрайти та <code>steps(4)</code></h2>
+                    <p>Персонаж береться з <code>pokemondb.net/sprites</code> (локальний файл у <code>sprites/</code>), а птахи, пил під ногами та покебол побудовані як 4-кадрові горизонтальні sprite sheet-и зі зсувом <code>background-position-x</code>.</p>
+                </article>
+                <article class="note-card">
+                    <h2>Багатошаровий паралакс</h2>
+                    <p>Хмари (2 шари), гори, пагорби, кущі та дорога зациклені без швів і рухаються з різною швидкістю, імітуючи глибину простору. У режимі «Спринт» усі шари прискорюються.</p>
+                </article>
+                <article class="note-card">
+                    <h2>0 рядків JavaScript</h2>
+                    <p>Уся анімація, перемикання дій, фіксація часу доби, віддзеркалення спрайту та кнопка «Пауза / Старт» реалізовані чистим CSS через <code>@keyframes</code>, <code>transform</code> і <code>:checked</code>.</p>
+                </article>
+            </section>
+        </main>
+
+        <footer class="page-footer">
+            <p>Данило Вальчук · ДУІКТ · Джерело спрайтів: <a href="https://pokemondb.net/sprites" target="_blank" rel="noopener noreferrer">pokemondb.net/sprites</a></p>
+        </footer>
+    </div>
+</body>
+</html>
