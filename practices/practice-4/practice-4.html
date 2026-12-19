@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Практична робота №4 — Fullsize клавіатура (CSS Grid)</title>
+    <!-- Кастомні шрифти Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="practice-4.css">
+</head>
+<body>
+    <div class="page">
+        <!-- Шапка сторінки -->
+        <header class="page-header">
+            <div class="header-text">
+                <p class="eyebrow">Практична робота №4 · CSS Grid</p>
+                <h1>Повнорозмірна клавіатура (Fullsize 104)</h1>
+            </div>
+            <nav class="header-nav" aria-label="Навігація портфоліо">
+                <a href="../../pages/practices.html" class="back-link">← До практичних робіт</a>
+                <a href="../../index.html" class="back-link">На головну</a>
+            </nav>
+        </header>
+
+        <!-- Основна сцена з клавіатурою -->
+        <main class="stage">
+            <div class="keyboard-scroll" role="region" aria-label="Повнорозмірна клавіатура">
+                <div class="keyboard-unit">
+                    <!-- Декоративний кабель зверху (як на шаблоні) -->
+                    <svg class="keyboard-cable" viewBox="0 0 220 44" width="220" height="44" aria-hidden="true">
+                        <path d="M 38 44 C 38 8, 96 6, 128 22 C 158 36, 194 26, 212 4" fill="none" stroke="#858c99" stroke-width="8" stroke-linecap="round"/>
+                        <path d="M 38 44 C 38 8, 96 6, 128 22 C 158 36, 194 26, 212 4" fill="none" stroke="#c3c9d4" stroke-width="2" stroke-linecap="round" opacity="0.7"/>
+                    </svg>
+
+                    <!-- Корпус клавіатури (CSS Grid) -->
+                    <div class="keyboard">
+                        <!-- Верхня панель: F-ряд, SysRq-блок та LED-індикатори -->
+                        <div class="top-bar">
+                            <div class="f-row">
+                                <div class="tray esc-tray">
+                                    <button type="button" class="key key--accent-esc">Esc</button>
+                                </div>
+
+                                <div class="tray f-tray f-tray-1">
+                                    <button type="button" class="key">F1</button>
+                                    <button type="button" class="key">F2</button>
+                                    <button type="button" class="key">F3</button>
+                                    <button type="button" class="key">F4</button>
+                                </div>
+
+                                <div class="tray f-tray f-tray-2">
+                                    <button type="button" class="key key--mod">F5</button>
+                                    <button type="button" class="key key--mod">F6</button>
+                                    <button type="button" class="key key--mod">F7</button>
+                                    <button type="button" class="key key--mod">F8</button>
+                                </div>
+
+                                <div class="tray f-tray f-tray-3">
+                                    <button type="button" class="key">F9</button>
+                                    <button type="button" class="key">F10</button>
+                                    <button type="button" class="key">F11</button>
+                                    <button type="button" class="key">F12</button>
+                                </div>
+                            </div>
+
+                            <div class="tray prtsc-tray">
+                                <button type="button" class="key key--sys">
+                                    <span>PrtSc</span>
+                                    <span class="sub">SysRq</span>
+                                </button>
+                                <button type="button" class="key key--sys">
+                                    <span>ScrLk</span>
+                                </button>
+                                <button type="button" class="key key--sys">
+                                    <span>Pause</span>
+                                    <span class="sub">Break</span>
+                                </button>
+                            </div>
+
+                            <div class="led-panel" aria-label="Індикатори стану">
+                                <div class="led-item">
+                                    <span class="led-label">1</span>
+                                    <span class="led-dot led-dot--on" title="Num Lock увімкнено"></span>
+                                </div>
+                                <div class="led-item">
+                                    <span class="led-label">A</span>
+                                    <span class="led-dot" title="Caps Lock вимкнено"></span>
+                                </div>
+                                <div class="led-item">
+                                    <span class="led-label">↓</span>
+                                    <span class="led-dot" title="Scroll Lock вимкнено"></span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Нижня частина: Основний блок + Навігація + NumPad -->
+                        <div class="keyboard-body">
+                            <!-- 1. Основний алфавітно-цифровий блок (15u = 60 колонок) -->
+                            <div class="tray main-block" aria-label="Основний блок клавіш">
+                                <!-- Ряд 1: Цифри -->
+                                <button type="button" class="key key--dual u-4"><span class="sec">~</span><span class="pri">`</span></button>
+                                <button type="button" class="key key--dual u-4"><span class="sec">!</span><span class="pri">1</span></button>
+                                <button type="button" class="key key--dual u-4"><span class="sec">@</span><span class="pri">2</span></button>
+                                <button type="button" class="key key--dual u-4"><span class="sec">#</span><span class="pri">3</span></button>
+                                <button type="button" class="key key--dual u-4"><span class="sec">$</span><span class="pri">4</span></button>
+                                <button type="button" class="key key--dual u-4"><span class="sec">%</span><span class="pri">5</span></button>
+                                <button type="button" class="key key--dual u-4"><span class="sec">^</span><span class="pri">6</span></button>
+                                <button type="button" class="key key--dual u-4"><span class="sec">&amp;</span><span class="pri">7</span></button>
+                                <button type="button" class="key key--dual u-4"><span class="sec">*</span><span class="pri">8</span></button>
+                                <button type="button" class="key key--dual u-4"><span class="sec">(</span><span class="pri">9</span></button>
+                                <button type="button" class="key key--dual u-4"><span class="sec">)</span><span class="pri">0</span></button>
+                                <button type="button" class="key key--dual u-4"><span class="sec">_</span><span class="pri">-</span></button>
+                                <button type="button" class="key key--dual u-4"><span class="sec">+</span><span class="pri">=</span></button>
+                                <button type="button" class="key key--mod key--right u-8">Backspace ←</button>
+
+                                <!-- Ряд 2: QWERTY -->
+                                <button type="button" class="key key--mod key--left u-6">Tab ⇄</button>
+                                <button type="button" class="key u-4">Q</button>
+                                <button type="button" class="key u-4">W</button>
+                                <button type="button" class="key key--has-alt u-4"><span>E</span><span class="alt-sym">€</span></button>
+                                <button type="button" class="key u-4">R</button>
+                                <button type="button" class="key u-4">T</button>
+                                <button type="button" class="key u-4">Y</button>
+                                <button type="button" class="key u-4">U</button>
+                                <button type="button" class="key u-4">I</button>
+                                <button type="button" class="key u-4">O</button>
+                                <button type="button" class="key u-4">P</button>
+                                <button type="button" class="key key--dual u-4"><span class="sec">{</span><span class="pri">[</span></button>
+                                <button type="button" class="key key--dual u-4"><span class="sec">}</span><span class="pri">]</span></button>
+                                <button type="button" class="key key--dual u-6"><span class="sec">|</span><span class="pri">\</span></button>
+
+                                <!-- Ряд 3: ASDF -->
+                                <button type="button" class="key key--mod key--left u-7">Caps Lock</button>
+                                <button type="button" class="key u-4">A</button>
+                                <button type="button" class="key u-4">S</button>
+                                <button type="button" class="key u-4">D</button>
+                                <button type="button" class="key u-4 key--homing">F</button>
+                                <button type="button" class="key u-4">G</button>
+                                <button type="button" class="key u-4">H</button>
+                                <button type="button" class="key u-4 key--homing">J</button>
+                                <button type="button" class="key u-4">K</button>
+                                <button type="button" class="key u-4">L</button>
+                                <button type="button" class="key key--dual u-4"><span class="sec">:</span><span class="pri">;</span></button>
+                                <button type="button" class="key key--dual u-4"><span class="sec">"</span><span class="pri">'</span></button>
+                                <button type="button" class="key key--accent-enter key--right u-9">Enter ↵</button>
+
+                                <!-- Ряд 4: ZXCV -->
+                                <button type="button" class="key key--mod key--left u-9">Shift ⇧</button>
+                                <button type="button" class="key u-4">Z</button>
+                                <button type="button" class="key u-4">X</button>
+                                <button type="button" class="key u-4">C</button>
+                                <button type="button" class="key u-4">V</button>
+                                <button type="button" class="key u-4">B</button>
+                                <button type="button" class="key u-4">N</button>
+                                <button type="button" class="key u-4">M</button>
+                                <button type="button" class="key key--dual u-4"><span class="sec">&lt;</span><span class="pri">,</span></button>
+                                <button type="button" class="key key--dual u-4"><span class="sec">&gt;</span><span class="pri">.</span></button>
+                                <button type="button" class="key key--dual u-4"><span class="sec">?</span><span class="pri">/</span></button>
+                                <button type="button" class="key key--mod key--right u-11">Shift ⇧</button>
+
+                                <!-- Ряд 5: Нижній ряд -->
+                                <button type="button" class="key key--mod u-5">Ctrl</button>
+                                <button type="button" class="key key--mod u-5" aria-label="Win">
+                                    <svg viewBox="0 0 20 20" width="15" height="15" fill="currentColor" aria-hidden="true">
+                                        <rect x="2" y="2" width="7" height="7" rx="1"/>
+                                        <rect x="11" y="2" width="7" height="7" rx="1"/>
+                                        <rect x="2" y="11" width="7" height="7" rx="1"/>
+                                        <rect x="11" y="11" width="7" height="7" rx="1"/>
+                                    </svg>
+                                </button>
+                                <button type="button" class="key key--mod u-5">Alt</button>
+                                <button type="button" class="key key--space u-25" aria-label="Space"></button>
+                                <button type="button" class="key key--mod u-5">Alt Gr</button>
+                                <button type="button" class="key key--mod u-5" aria-label="Win">
+                                    <svg viewBox="0 0 20 20" width="15" height="15" fill="currentColor" aria-hidden="true">
+                                        <rect x="2" y="2" width="7" height="7" rx="1"/>
+                                        <rect x="11" y="2" width="7" height="7" rx="1"/>
+                                        <rect x="2" y="11" width="7" height="7" rx="1"/>
+                                        <rect x="11" y="11" width="7" height="7" rx="1"/>
+                                    </svg>
+                                </button>
+                                <button type="button" class="key key--mod u-5" aria-label="Menu">
+                                    <svg viewBox="0 0 20 20" width="15" height="15" fill="currentColor" aria-hidden="true">
+                                        <path d="M3 4h14v2H3zm0 5h14v2H3zm0 5h14v2H3z"/>
+                                    </svg>
+                                </button>
+                                <button type="button" class="key key--mod u-5">Ctrl</button>
+                            </div>
+
+                            <!-- 2. Блок навігації та стрілок (3u) -->
+                            <div class="nav-block" aria-label="Клавіші навігації та стрілки">
+                                <div class="tray nav-top-tray">
+                                    <button type="button" class="key key--nav">Ins</button>
+                                    <button type="button" class="key key--nav">Home</button>
+                                    <button type="button" class="key key--nav">PgUp</button>
+                                    <button type="button" class="key key--nav">Del</button>
+                                    <button type="button" class="key key--nav">End</button>
+                                    <button type="button" class="key key--nav">PgDn</button>
+                                </div>
+
+                                <div class="arrow-up-wrap">
+                                    <button type="button" class="key key--arrow" aria-label="Вгору">↑</button>
+                                </div>
+
+                                <div class="arrow-bottom-wrap">
+                                    <button type="button" class="key key--arrow" aria-label="Вліво">←</button>
+                                    <button type="button" class="key key--arrow" aria-label="Вниз">↓</button>
+                                    <button type="button" class="key key--arrow" aria-label="Вправо">→</button>
+                                </div>
+                            </div>
+
+                            <!-- 3. Цифровий блок NumPad (4u) -->
+                            <div class="tray numpad-block" aria-label="Цифровий блок">
+                                <button type="button" class="key key--mod key--sys key--locked" aria-pressed="true">
+                                    <span>Num</span>
+                                    <span class="sub">Lock</span>
+                                </button>
+                                <button type="button" class="key key--mod">/</button>
+                                <button type="button" class="key key--mod">*</button>
+                                <button type="button" class="key key--mod">−</button>
+
+                                <button type="button" class="key key--num"><span>7</span><span class="sub">Home</span></button>
+                                <button type="button" class="key key--num"><span>8</span><span class="sub">↑</span></button>
+                                <button type="button" class="key key--num"><span>9</span><span class="sub">PgUp</span></button>
+                                <button type="button" class="key key--mod num-plus">+</button>
+
+                                <button type="button" class="key key--num"><span>4</span><span class="sub">←</span></button>
+                                <button type="button" class="key key--num key--homing"><span>5</span></button>
+                                <button type="button" class="key key--num"><span>6</span><span class="sub">→</span></button>
+
+                                <button type="button" class="key key--num"><span>1</span><span class="sub">End</span></button>
+                                <button type="button" class="key key--num"><span>2</span><span class="sub">↓</span></button>
+                                <button type="button" class="key key--num"><span>3</span><span class="sub">PgDn</span></button>
+                                <button type="button" class="key key--accent-enter num-enter">Enter</button>
+
+                                <button type="button" class="key key--num key--left num-zero"><span>0</span><span class="sub">Ins</span></button>
+                                <button type="button" class="key key--num num-dot"><span>.</span><span class="sub">Del</span></button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Наочна демонстрація станів кнопок (вимога №4) -->
+            <section class="states-legend" aria-label="Демонстрація станів кнопок">
+                <div class="legend-item">
+                    <button type="button" class="key demo-key">A</button>
+                    <span>Звичайна</span>
+                </div>
+                <div class="legend-item">
+                    <button type="button" class="key demo-key demo-hover">H</button>
+                    <span><code>:hover</code></span>
+                </div>
+                <div class="legend-item">
+                    <button type="button" class="key demo-key demo-active">P</button>
+                    <span><code>:active</code> (натиснута)</span>
+                </div>
+                <div class="legend-item">
+                    <button type="button" class="key demo-key demo-focus">F</button>
+                    <span><code>:focus-visible</code> (Tab)</span>
+                </div>
+                <div class="legend-item">
+                    <button type="button" class="key demo-key key--locked" aria-pressed="true">Num</button>
+                    <span>Активний Lock</span>
+                </div>
+                <div class="legend-item">
+                    <button type="button" class="key demo-key" disabled>Off</button>
+                    <span><code>:disabled</code></span>
+                </div>
+            </section>
+        </main>
+
+        <footer class="page-footer">
+            <p>Данило Вальчук · Спробуй наводити мишкою, клікати по клавішах або перемикатись клавішею <code>Tab</code>.</p>
+        </footer>
+    </div>
+</body>
+</html>
