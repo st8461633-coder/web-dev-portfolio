@@ -1,0 +1,19 @@
+@use 'variables' as *;
+
+@mixin flex-center {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+@mixin card-surface {
+    background-color: $color-surface;
+    border: 1px solid $color-surface-border;
+    box-shadow: $shadow-soft;
+}
+
+@mixin respond($breakpoint) {
+    @media (max-width: $breakpoint) {
+        @content;
+    }
+}

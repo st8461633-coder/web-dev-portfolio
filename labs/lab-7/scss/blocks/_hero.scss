@@ -1,0 +1,104 @@
+@use '../variables' as *;
+@use '../mixins' as *;
+
+.hero {
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: $space-sm;
+    padding-top: $space-xs;
+
+    &__badge {
+        display: inline-flex;
+        align-items: center;
+        gap: $space-xs;
+        margin: 0;
+        padding: 6px 16px;
+        border-radius: $radius-pill;
+        font-size: 0.76rem;
+        font-weight: 700;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        color: $color-gold-light;
+        background-color: rgba($color-gold, 0.12);
+        border: 1px solid rgba($color-gold, 0.36);
+    }
+
+    &__title {
+        margin: 0;
+        font-family: $font-display;
+        font-size: clamp(2rem, 5vw, 3.6rem);
+        font-weight: 700;
+        line-height: 1.15;
+        letter-spacing: -0.01em;
+        color: $color-text-main;
+    }
+
+    &__year {
+        display: inline-block;
+        background: linear-gradient(120deg, $color-gold-light 0%, $color-gold 50%, #f59e0b 100%);
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+    }
+
+    &__subtitle {
+        margin: 0;
+        max-width: 580px;
+        font-size: clamp(0.95rem, 1.8vw, 1.08rem);
+        line-height: 1.6;
+        color: $color-text-muted;
+    }
+
+    &__controls {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 10px;
+        margin-top: 6px;
+    }
+
+    &__control {
+        @include flex-center;
+        gap: $space-xs;
+        padding: 9px 16px;
+        border-radius: $radius-pill;
+        font-size: 0.85rem;
+        font-weight: 600;
+        color: $color-text-muted;
+        background-color: $color-surface;
+        border: 1px solid $color-surface-border;
+        cursor: pointer;
+        user-select: none;
+        transition:
+            background-color $transition-fast,
+            border-color $transition-fast,
+            color $transition-fast,
+            transform $transition-fast;
+
+        &:hover {
+            border-color: $color-gold;
+            color: $color-text-main;
+            transform: translateY(-1px);
+        }
+    }
+}
+
+.page__toggle--lights:checked ~ .page__main .hero__control--lights {
+    background-color: rgba($color-gold, 0.18);
+    border-color: $color-gold;
+    color: $color-gold-light;
+}
+
+.page__toggle--snow:checked ~ .page__main .hero__control--snow {
+    background-color: rgba($color-ice, 0.18);
+    border-color: $color-ice;
+    color: #e0f2fe;
+}
+
+.page__toggle--lights:focus-visible ~ .page__main .hero__control--lights,
+.page__toggle--snow:focus-visible ~ .page__main .hero__control--snow {
+    outline: 2px solid $color-gold-light;
+    outline-offset: 2px;
+}

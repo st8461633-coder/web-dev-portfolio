@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Лабораторна робота №7 — Новорічна листівка 2027 (BEM + SCSS)</title>
+    <!-- Шрифти з повною підтримкою кирилиці -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+    <!-- Ізольований скомпільований CSS із SCSS -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="page">
+    <!-- Перемикачі настрою сцени (працюють на чистому CSS) -->
+    <input type="checkbox" id="toggle-lights" class="page__toggle page__toggle--lights" checked>
+    <input type="checkbox" id="toggle-snow" class="page__toggle page__toggle--snow" checked>
+
+    <!-- Шар снігопаду -->
+    <div class="snow" aria-hidden="true">
+        <span class="snow__flake snow__flake--sm"></span>
+        <span class="snow__flake snow__flake--md"></span>
+        <span class="snow__flake snow__flake--sm"></span>
+        <span class="snow__flake snow__flake--lg"></span>
+        <span class="snow__flake snow__flake--sm"></span>
+        <span class="snow__flake snow__flake--md"></span>
+        <span class="snow__flake snow__flake--sm"></span>
+        <span class="snow__flake snow__flake--lg"></span>
+        <span class="snow__flake snow__flake--md"></span>
+        <span class="snow__flake snow__flake--sm"></span>
+        <span class="snow__flake snow__flake--md"></span>
+        <span class="snow__flake snow__flake--lg"></span>
+        <span class="snow__flake snow__flake--sm"></span>
+        <span class="snow__flake snow__flake--md"></span>
+        <span class="snow__flake snow__flake--sm"></span>
+        <span class="snow__flake snow__flake--lg"></span>
+        <span class="snow__flake snow__flake--sm"></span>
+        <span class="snow__flake snow__flake--md"></span>
+    </div>
+
+    <!-- Новорічна гірлянда вздовж верхнього краю -->
+    <div class="garland" aria-hidden="true">
+        <span class="garland__bulb garland__bulb--gold"></span>
+        <span class="garland__bulb garland__bulb--ruby"></span>
+        <span class="garland__bulb garland__bulb--emerald"></span>
+        <span class="garland__bulb garland__bulb--ice"></span>
+        <span class="garland__bulb garland__bulb--gold"></span>
+        <span class="garland__bulb garland__bulb--ruby"></span>
+        <span class="garland__bulb garland__bulb--emerald"></span>
+        <span class="garland__bulb garland__bulb--ice"></span>
+        <span class="garland__bulb garland__bulb--gold"></span>
+        <span class="garland__bulb garland__bulb--ruby"></span>
+        <span class="garland__bulb garland__bulb--emerald"></span>
+        <span class="garland__bulb garland__bulb--ice"></span>
+    </div>
+
+    <!-- Шапка сторінки -->
+    <header class="header">
+        <div class="header__inner">
+            <div class="header__brand">
+                <span class="header__brand-dot" aria-hidden="true"></span>
+                <span>ЛР №7 · BEM &amp; SCSS</span>
+            </div>
+            <nav class="header__nav" aria-label="Навігація портфоліо">
+                <a href="../../pages/labs.html" class="header__link">← Лабораторні</a>
+                <a href="../../index.html" class="header__link">На головну</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Основний вміст -->
+    <main class="page__main">
+        <!-- Секція привітання -->
+        <section class="hero" aria-labelledby="hero-title">
+            <p class="hero__badge">ДУІКТ · Зимове видання</p>
+            <h1 id="hero-title" class="hero__title">З Новим <span class="hero__year">2027</span> роком!</h1>
+            <p class="hero__subtitle">
+                Святковий сайт-листівка, зверстаний із нуля за методологією BEM та препроцесором SCSS. Натисніть на печатку або кнопку нижче, щоб відкрити привітання всередині.
+            </p>
+            <div class="hero__controls">
+                <label for="toggle-lights" class="hero__control hero__control--lights">Гірлянда</label>
+                <label for="toggle-snow" class="hero__control hero__control--snow">Снігопад</label>
+            </div>
+        </section>
+
+        <!-- Інтерактивна 3D-листівка -->
+        <section class="postcard" aria-label="Інтерактивна новорічна листівка">
+            <input type="checkbox" id="card-open" class="postcard__toggle" aria-label="Відкрити або закрити новорічну листівку">
+
+            <div class="postcard__stage">
+                <div class="postcard__card">
+                    <!-- Лицьова сторона листівки -->
+                    <div class="postcard__face postcard__face--front">
+                        <div class="postcard__frame" aria-hidden="true"></div>
+
+                        <svg class="postcard__tree" viewBox="0 0 220 220" width="220" height="220" aria-hidden="true">
+                            <defs>
+                                <radialGradient id="starGlow" cx="50%" cy="50%" r="50%">
+                                    <stop offset="0%" stop-color="#FFE89E" stop-opacity="0.95"/>
+                                    <stop offset="45%" stop-color="#F6C453" stop-opacity="0.35"/>
+                                    <stop offset="100%" stop-color="#F6C453" stop-opacity="0"/>
+                                </radialGradient>
+                                <linearGradient id="treeTop" x1="0%" y1="0%" x2="0%" y2="100%">
+                                    <stop offset="0%" stop-color="#2D7D63"/>
+                                    <stop offset="100%" stop-color="#195240"/>
+                                </linearGradient>
+                                <linearGradient id="treeMid" x1="0%" y1="0%" x2="0%" y2="100%">
+                                    <stop offset="0%" stop-color="#226852"/>
+                                    <stop offset="100%" stop-color="#124033"/>
+                                </linearGradient>
+                                <linearGradient id="treeBot" x1="0%" y1="0%" x2="0%" y2="100%">
+                                    <stop offset="0%" stop-color="#1B5644"/>
+                                    <stop offset="100%" stop-color="#0E3329"/>
+                                </linearGradient>
+                            </defs>
+                            <ellipse cx="110" cy="196" rx="76" ry="12" fill="#E8F1F5" opacity="0.18"/>
+                            <circle cx="110" cy="34" r="32" fill="url(#starGlow)"/>
+                            <rect x="97" y="168" width="26" height="28" rx="4" fill="#5A3921"/>
+                            <path d="M110 98 L40 174 Q110 184 180 174 Z" fill="url(#treeBot)"/>
+                            <path d="M110 68 L52 134 Q110 143 168 134 Z" fill="url(#treeMid)"/>
+                            <path d="M110 38 L68 96 Q110 104 152 96 Z" fill="url(#treeTop)"/>
+                            <path d="M84 82 Q110 94 136 82" fill="none" stroke="#F6C453" stroke-width="2.2" stroke-linecap="round" opacity="0.85"/>
+                            <path d="M68 122 Q110 138 152 122" fill="none" stroke="#F6C453" stroke-width="2.4" stroke-linecap="round" opacity="0.85"/>
+                            <path d="M54 162 Q110 178 166 162" fill="none" stroke="#F6C453" stroke-width="2.6" stroke-linecap="round" opacity="0.85"/>
+                            <circle cx="96" cy="76" r="5" fill="#E04F5F"/>
+                            <circle cx="126" cy="84" r="4.5" fill="#F8D87B"/>
+                            <circle cx="82" cy="116" r="6" fill="#F8D87B"/>
+                            <circle cx="112" cy="108" r="5" fill="#7DD3FC"/>
+                            <circle cx="140" cy="118" r="5.5" fill="#E04F5F"/>
+                            <circle cx="72" cy="154" r="6.5" fill="#E04F5F"/>
+                            <circle cx="100" cy="150" r="5.5" fill="#F8D87B"/>
+                            <circle cx="128" cy="156" r="6" fill="#7DD3FC"/>
+                            <circle cx="150" cy="148" r="5" fill="#F8D87B"/>
+                            <circle cx="94" cy="74" r="1.5" fill="#FFFFFF" opacity="0.7"/>
+                            <circle cx="80" cy="114" r="1.8" fill="#FFFFFF" opacity="0.7"/>
+                            <circle cx="138" cy="116" r="1.5" fill="#FFFFFF" opacity="0.7"/>
+                            <circle cx="70" cy="152" r="2" fill="#FFFFFF" opacity="0.7"/>
+                            <rect x="64" y="176" width="22" height="18" rx="2" fill="#C93B4B"/>
+                            <rect x="73" y="176" width="4" height="18" fill="#F6C453"/>
+                            <rect x="64" y="183" width="22" height="4" fill="#F6C453"/>
+                            <rect x="132" y="178" width="24" height="16" rx="2" fill="#2A6F97"/>
+                            <rect x="142" y="178" width="4" height="16" fill="#FFE89E"/>
+                            <rect x="132" y="184" width="24" height="4" fill="#FFE89E"/>
+                            <polygon points="110,16 114.8,28.2 128,29.2 117.8,37.8 121.2,50.8 110,43.6 98.8,50.8 102.2,37.8 92,29.2 105.2,28.2" fill="#F6C453" stroke="#FFF4C2" stroke-width="1.2"/>
+                        </svg>
+
+                        <p class="postcard__cover-eyebrow">Святкове привітання</p>
+                        <h2 class="postcard__cover-title">Щасливого Нового Року</h2>
+                        <p class="postcard__cover-year">2027</p>
+                        <label for="card-open" class="postcard__seal">Відкрити листівку</label>
+                    </div>
+
+                    <!-- Внутрішня сторона листівки -->
+                    <div class="postcard__face postcard__face--back">
+                        <div class="postcard__frame postcard__frame--paper" aria-hidden="true"></div>
+
+                        <p class="postcard__back-eyebrow">Листівка · Грудень 2026 — Січень 2027</p>
+                        <h2 class="postcard__greeting">Нехай новий рік принесе світло й затишок</h2>
+                        <p class="postcard__text">
+                            Бажаю мирного неба, міцного здоров’я, теплих зустрічей із близькими та сміливих ідей, які легко втілюються в життя. Нехай кожна сесія здається з першої спроби, код збирається без помилок, а кожен день 2027 року дарує приводи для посмішки!
+                        </p>
+                        <div class="postcard__signature">
+                            <span class="postcard__signature-role">З найкращими побажаннями, студент ДУІКТ</span>
+                            <span class="postcard__signature-name">Данило Вальчук</span>
+                        </div>
+                        <label for="card-open" class="postcard__close-link">Закрити листівку</label>
+                    </div>
+                </div>
+            </div>
+
+            <div class="postcard__actions">
+                <label for="card-open" class="postcard__btn postcard__btn--open">Перевернути й прочитати</label>
+                <label for="card-open" class="postcard__btn postcard__btn--close">Повернутися до обкладинки</label>
+            </div>
+        </section>
+
+        <!-- Секція побажань (3 картки окремого BEM-блоку wish-card) -->
+        <section class="wishes" aria-labelledby="wishes-title">
+            <h2 id="wishes-title" class="wishes__title">Три побажання на 2027 рік</h2>
+
+            <div class="wishes__grid">
+                <article class="wish-card wish-card--gold">
+                    <div class="wish-card__icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M12 2l2.4 6.6L21 11l-6.6 2.4L12 20l-2.4-6.6L3 11l6.6-2.4L12 2z"/>
+                        </svg>
+                    </div>
+                    <h3 class="wish-card__title">Миру та тепла</h3>
+                    <p class="wish-card__text">Хай у кожному домі панує спокій, світло й підтримка тих, хто поруч.</p>
+                </article>
+
+                <article class="wish-card wish-card--ruby">
+                    <div class="wish-card__icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                            <polyline points="16 18 22 12 16 6"/>
+                            <polyline points="8 6 2 12 8 18"/>
+                            <line x1="14" y1="4" x2="10" y2="20"/>
+                        </svg>
+                    </div>
+                    <h3 class="wish-card__title">Чистого коду</h3>
+                    <p class="wish-card__text">Нових проєктів, красивих рішень, зрозумілої архітектури й нуля багів у продакшені.</p>
+                </article>
+
+                <article class="wish-card wish-card--ice">
+                    <div class="wish-card__icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="3" y="8" width="18" height="4" rx="1"/>
+                            <path d="M12 8v13"/>
+                            <path d="M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7"/>
+                            <path d="M7.5 8a2.5 2.5 0 0 1 0-5C10 3 12 8 12 8s2-5 4.5-5a2.5 2.5 0 0 1 0 5"/>
+                        </svg>
+                    </div>
+                    <h3 class="wish-card__title">Яскравих перемог</h3>
+                    <p class="wish-card__text">Сміливих цілей, натхнення для навчання й маленьких свят у кожному тижні.</p>
+                </article>
+            </div>
+        </section>
+    </main>
+
+    <!-- Футер -->
+    <footer class="footer">
+        <p class="footer__text">© 2026–2027 Данило Вальчук · З прийдешніми святами!</p>
+        <p class="footer__meta">Лабораторна робота №7 · Ізольована верстка: BEM + препроцесор SCSS</p>
+    </footer>
+</body>
+</html>

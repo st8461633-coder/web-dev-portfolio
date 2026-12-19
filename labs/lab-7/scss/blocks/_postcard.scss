@@ -1,0 +1,279 @@
+@use '../variables' as *;
+@use '../mixins' as *;
+
+.postcard {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+
+    &__toggle {
+        position: absolute;
+        opacity: 0;
+        pointer-events: none;
+    }
+
+    &__stage {
+        width: 100%;
+        max-width: 560px;
+        perspective: 1400px;
+    }
+
+    &__card {
+        position: relative;
+        width: 100%;
+        height: 440px;
+        transform-style: preserve-3d;
+        transition: transform $transition-flip;
+
+        @include respond($bp-mobile) {
+            height: 460px;
+        }
+    }
+
+    &__face {
+        position: absolute;
+        inset: 0;
+        border-radius: $radius-lg;
+        overflow: hidden;
+        backface-visibility: hidden;
+        -webkit-backface-visibility: hidden;
+        box-shadow: $shadow-card;
+
+        &--front {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 28px;
+            text-align: center;
+            background:
+                radial-gradient(circle at 50% 24%, rgba($color-gold, 0.18) 0%, transparent 55%),
+                linear-gradient(155deg, $color-emerald 0%, $color-emerald-dark 58%, $color-emerald-deep 100%);
+            border: 1px solid rgba($color-gold, 0.42);
+            pointer-events: auto;
+
+            @include respond($bp-mobile) {
+                padding: 22px 18px;
+            }
+        }
+
+        &--back {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: space-between;
+            padding: 36px 38px 30px;
+            text-align: center;
+            color: $color-paper-ink;
+            background:
+                radial-gradient(circle at 12% 10%, rgba($color-gold, 0.18) 0%, transparent 40%),
+                linear-gradient(160deg, $color-paper 0%, $color-paper-mid 100%);
+            border: 1px solid $color-paper-edge;
+            transform: rotateY(180deg);
+            pointer-events: none;
+
+            @include respond($bp-mobile) {
+                padding: 26px 22px 22px;
+            }
+        }
+    }
+
+    &__frame {
+        position: absolute;
+        inset: 14px;
+        border-radius: 14px;
+        border: 1px solid rgba($color-gold, 0.42);
+        pointer-events: none;
+
+        &--paper {
+            border-color: rgba($color-gold-dark, 0.4);
+        }
+    }
+
+    &__tree {
+        width: 196px;
+        height: 196px;
+        margin-bottom: 6px;
+        filter: drop-shadow(0 12px 24px rgba(3, 10, 18, 0.35));
+
+        @include respond($bp-mobile) {
+            width: 160px;
+            height: 160px;
+        }
+    }
+
+    &__cover-eyebrow {
+        margin: 0 0 4px;
+        font-size: 0.72rem;
+        font-weight: 700;
+        letter-spacing: 0.18em;
+        text-transform: uppercase;
+        color: $color-gold-light;
+    }
+
+    &__cover-title {
+        margin: 0;
+        font-family: $font-display;
+        font-size: clamp(1.7rem, 3.6vw, 2.25rem);
+        font-weight: 700;
+        color: $color-text-main;
+    }
+
+    &__cover-year {
+        margin: 2px 0 18px;
+        font-family: $font-display;
+        font-size: 1.35rem;
+        font-weight: 700;
+        letter-spacing: 0.14em;
+        color: $color-gold;
+    }
+
+    &__seal {
+        @include flex-center;
+        padding: 10px 24px;
+        border-radius: $radius-pill;
+        font-size: 0.86rem;
+        font-weight: 700;
+        letter-spacing: 0.04em;
+        color: #fffaf0;
+        background: radial-gradient(circle at 30% 30%, #e55966 0%, $color-ruby 48%, $color-ruby-dark 100%);
+        border: 2px solid rgba($color-gold-light, 0.55);
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.36);
+        cursor: pointer;
+        user-select: none;
+        transition: transform $transition-fast, box-shadow $transition-fast;
+
+        &:hover {
+            transform: scale(1.05);
+            box-shadow: 0 10px 26px rgba($color-ruby, 0.48);
+        }
+    }
+
+    &__back-eyebrow {
+        margin: 0;
+        font-size: 0.72rem;
+        font-weight: 700;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+        color: $color-ruby-dark;
+    }
+
+    &__greeting {
+        margin: 6px 0 0;
+        font-family: $font-display;
+        font-size: clamp(1.5rem, 3.2vw, 2rem);
+        font-weight: 700;
+        line-height: 1.25;
+        color: $color-paper-ink;
+    }
+
+    &__text {
+        margin: 12px 0;
+        font-size: clamp(0.9rem, 1.8vw, 1rem);
+        line-height: 1.7;
+        color: $color-paper-muted;
+    }
+
+    &__signature {
+        display: flex;
+        flex-direction: column;
+        gap: 2px;
+        margin-bottom: 12px;
+    }
+
+    &__signature-role {
+        font-size: 0.78rem;
+        color: $color-paper-muted;
+    }
+
+    &__signature-name {
+        font-family: $font-display;
+        font-size: 1.2rem;
+        font-weight: 700;
+        color: $color-emerald-dark;
+    }
+
+    &__close-link {
+        display: inline-flex;
+        align-items: center;
+        padding: 7px 18px;
+        border-radius: $radius-pill;
+        font-size: 0.8rem;
+        font-weight: 600;
+        color: $color-ruby-dark;
+        border: 1px solid rgba($color-ruby-dark, 0.35);
+        cursor: pointer;
+        user-select: none;
+        transition: background-color $transition-fast, color $transition-fast;
+
+        &:hover {
+            background-color: $color-ruby-dark;
+            color: $color-paper;
+        }
+    }
+
+    &__actions {
+        display: flex;
+        justify-content: center;
+    }
+
+    &__btn {
+        @include flex-center;
+        padding: 11px 24px;
+        border-radius: $radius-pill;
+        font-size: 0.9rem;
+        font-weight: 700;
+        color: $color-bg-top;
+        background: linear-gradient(120deg, $color-gold-light 0%, $color-gold 100%);
+        box-shadow: $shadow-soft;
+        cursor: pointer;
+        user-select: none;
+        transition: transform $transition-fast, filter $transition-fast;
+
+        &:hover {
+            transform: translateY(-2px);
+            filter: brightness(1.06);
+        }
+
+        &--close {
+            display: none;
+        }
+    }
+}
+
+.postcard__toggle:checked ~ .postcard__stage {
+    .postcard__card {
+        transform: rotateY(180deg);
+    }
+
+    .postcard__face--front {
+        pointer-events: none;
+    }
+
+    .postcard__face--back {
+        pointer-events: auto;
+    }
+}
+
+.postcard__toggle:checked ~ .postcard__actions {
+    .postcard__btn--open {
+        display: none;
+    }
+
+    .postcard__btn--close {
+        display: inline-flex;
+    }
+}
+
+.postcard__toggle:focus-visible ~ .postcard__actions .postcard__btn {
+    outline: 2px solid #ffffff;
+    outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .postcard__card {
+        transition-duration: 0.01ms;
+    }
+}

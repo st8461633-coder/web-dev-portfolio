@@ -1,0 +1,101 @@
+@use '../variables' as *;
+@use '../mixins' as *;
+
+.wishes {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+
+    &__title {
+        margin: 0;
+        text-align: center;
+        font-family: $font-display;
+        font-size: clamp(1.4rem, 2.8vw, 1.95rem);
+        font-weight: 700;
+        color: $color-text-main;
+    }
+
+    &__grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 18px;
+
+        @include respond($bp-tablet) {
+            grid-template-columns: 1fr;
+        }
+    }
+}
+
+.wish-card {
+    @include card-surface;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: $space-md 22px;
+    border-radius: $radius-md;
+    backdrop-filter: blur(8px);
+    transition:
+        transform $transition-fast,
+        border-color $transition-fast,
+        background-color $transition-fast;
+
+    &:hover {
+        transform: translateY(-4px);
+        background-color: $color-surface-hover;
+    }
+
+    &__icon {
+        @include flex-center;
+        width: 48px;
+        height: 48px;
+        border-radius: 12px;
+    }
+
+    &__title {
+        margin: 0;
+        font-family: $font-display;
+        font-size: 1.25rem;
+        font-weight: 700;
+        color: $color-text-main;
+    }
+
+    &__text {
+        margin: 0;
+        font-size: 0.92rem;
+        line-height: 1.6;
+        color: $color-text-muted;
+    }
+
+    &--gold {
+        &:hover {
+            border-color: $color-gold;
+        }
+
+        .wish-card__icon {
+            color: $color-gold-light;
+            background-color: rgba($color-gold, 0.16);
+        }
+    }
+
+    &--ruby {
+        &:hover {
+            border-color: $color-ruby;
+        }
+
+        .wish-card__icon {
+            color: #fda4af;
+            background-color: rgba($color-ruby, 0.18);
+        }
+    }
+
+    &--ice {
+        &:hover {
+            border-color: $color-ice;
+        }
+
+        .wish-card__icon {
+            color: $color-ice;
+            background-color: rgba($color-ice, 0.16);
+        }
+    }
+}

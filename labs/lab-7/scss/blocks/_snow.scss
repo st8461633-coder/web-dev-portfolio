@@ -1,0 +1,97 @@
+@use '../variables' as *;
+
+$snow-positions: (
+    1:  (4%,  11s,   -1s),
+    2:  (10%, 14s,   -7s),
+    3:  (16%, 9.5s,  -3s),
+    4:  (22%, 16s,   -10s),
+    5:  (28%, 12s,   -5s),
+    6:  (34%, 10s,   -2s),
+    7:  (41%, 15s,   -8s),
+    8:  (47%, 11.5s, -4s),
+    9:  (53%, 13.5s, -9s),
+    10: (59%, 9s,    -1.5s),
+    11: (65%, 14.5s, -6s),
+    12: (71%, 10.5s, -11s),
+    13: (77%, 15.5s, -3.5s),
+    14: (83%, 12.5s, -8.5s),
+    15: (89%, 9.8s,  -2.2s),
+    16: (95%, 13s,   -6.8s),
+    17: (19%, 17s,   -12s),
+    18: (74%, 16.5s, -4.5s)
+);
+
+.snow {
+    position: fixed;
+    inset: 0;
+    z-index: $z-snow;
+    pointer-events: none;
+    overflow: hidden;
+    transition: opacity 0.45s ease;
+
+    &__flake {
+        position: absolute;
+        top: -16px;
+        border-radius: 50%;
+        background-color: $color-text-main;
+        opacity: 0.78;
+        animation-name: snowfall;
+        animation-timing-function: linear;
+        animation-iteration-count: infinite;
+
+        &--sm {
+            width: 4px;
+            height: 4px;
+            opacity: 0.52;
+        }
+
+        &--md {
+            width: 6px;
+            height: 6px;
+            opacity: 0.72;
+            box-shadow: 0 0 6px rgba($color-text-main, 0.45);
+        }
+
+        &--lg {
+            width: 9px;
+            height: 9px;
+            opacity: 0.85;
+            filter: blur(0.6px);
+            box-shadow: 0 0 10px rgba($color-text-main, 0.6);
+        }
+
+        @each $index, $values in $snow-positions {
+            &:nth-child(#{$index}) {
+                left: nth($values, 1);
+                animation-duration: nth($values, 2);
+                animation-delay: nth($values, 3);
+            }
+        }
+    }
+}
+
+.page__toggle--snow:not(:checked) ~ .snow {
+    opacity: 0;
+
+    .snow__flake {
+        animation-play-state: paused;
+    }
+}
+
+@keyframes snowfall {
+    0% {
+        transform: translate3d(0, -16px, 0);
+    }
+    50% {
+        transform: translate3d(26px, 52vh, 0);
+    }
+    100% {
+        transform: translate3d(-18px, 108vh, 0);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .snow__flake {
+        animation: none;
+    }
+}

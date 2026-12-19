@@ -1,0 +1,22 @@
+@use '../variables' as *;
+
+.footer {
+    position: relative;
+    z-index: $z-content;
+    padding: 20px;
+    text-align: center;
+    border-top: 1px solid rgba($color-gold, 0.16);
+    background-color: rgba($color-bg-top, 0.55);
+
+    &__text {
+        margin: 0 0 4px;
+        font-size: 0.88rem;
+        color: $color-text-main;
+    }
+
+    &__meta {
+        margin: 0;
+        font-size: 0.78rem;
+        color: $color-text-muted;
+    }
+}

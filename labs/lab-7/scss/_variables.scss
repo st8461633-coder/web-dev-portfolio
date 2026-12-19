@@ -1,0 +1,60 @@
+// Палітра
+$color-bg-top: #081523;
+$color-bg-mid: #0f2737;
+$color-bg-bottom: #153642;
+$color-surface: rgba(13, 33, 46, 0.78);
+$color-surface-hover: rgba(19, 46, 62, 0.9);
+$color-surface-border: rgba(246, 196, 83, 0.24);
+
+$color-paper: #fbf5e6;
+$color-paper-mid: #f3e8cf;
+$color-paper-edge: #eadcb9;
+$color-paper-ink: #1e2c35;
+$color-paper-muted: #51606b;
+
+$color-text-main: #f4f1ea;
+$color-text-muted: #b8c7d1;
+
+$color-gold: #f6c453;
+$color-gold-light: #ffe89e;
+$color-gold-dark: #c79227;
+$color-ruby: #d94350;
+$color-ruby-dark: #9e2431;
+$color-emerald: #16493a;
+$color-emerald-light: #34d399;
+$color-emerald-dark: #10362b;
+$color-emerald-deep: #0a221c;
+$color-ice: #7dd3fc;
+
+// Типографіка
+$font-display: "Playfair Display", Georgia, "Times New Roman", serif;
+$font-ui: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+
+// Розміри та відступи
+$container-width: 1040px;
+$space-xs: 8px;
+$space-sm: 14px;
+$space-md: 24px;
+$space-lg: 36px;
+$space-xl: 44px;
+
+// Радіуси, тіні та анімації
+$radius-sm: 10px;
+$radius-md: 16px;
+$radius-lg: 22px;
+$radius-pill: 999px;
+
+$shadow-card: 0 24px 60px rgba(3, 10, 18, 0.55);
+$shadow-soft: 0 12px 30px rgba(3, 10, 18, 0.35);
+
+$transition-fast: 0.2s ease;
+$transition-flip: 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+
+// Шари (z-index)
+$z-snow: 1;
+$z-garland: 5;
+$z-content: 10;
+
+// Брейкпоінти
+$bp-tablet: 820px;
+$bp-mobile: 560px;

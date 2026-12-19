@@ -1,0 +1,73 @@
+@use '../variables' as *;
+@use '../mixins' as *;
+
+.header {
+    position: relative;
+    z-index: $z-content;
+    width: 100%;
+
+    &__inner {
+        max-width: $container-width;
+        margin: 0 auto;
+        padding: 10px 20px 0;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: $space-sm;
+    }
+
+    &__brand {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        font-size: 0.85rem;
+        font-weight: 600;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        color: $color-gold-light;
+    }
+
+    &__brand-dot {
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background-color: $color-gold;
+        box-shadow: 0 0 10px rgba($color-gold, 0.8);
+    }
+
+    &__nav {
+        display: flex;
+        flex-wrap: wrap;
+        gap: $space-xs;
+    }
+
+    &__link {
+        @include flex-center;
+        padding: 8px 14px;
+        border-radius: $radius-sm;
+        font-size: 0.84rem;
+        font-weight: 600;
+        color: $color-text-main;
+        text-decoration: none;
+        background-color: $color-surface;
+        border: 1px solid $color-surface-border;
+        transition:
+            background-color $transition-fast,
+            border-color $transition-fast,
+            color $transition-fast,
+            transform $transition-fast;
+
+        &:hover {
+            background-color: $color-surface-hover;
+            border-color: $color-gold;
+            color: $color-gold-light;
+            transform: translateY(-1px);
+        }
+
+        &:focus-visible {
+            outline: 2px solid $color-gold;
+            outline-offset: 2px;
+        }
+    }
+}

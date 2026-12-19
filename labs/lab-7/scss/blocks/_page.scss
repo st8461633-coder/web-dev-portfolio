@@ -1,0 +1,77 @@
+@use '../variables' as *;
+@use '../mixins' as *;
+
+:root {
+    --color-bg-top: #{$color-bg-top};
+    --color-bg-mid: #{$color-bg-mid};
+    --color-bg-bottom: #{$color-bg-bottom};
+    --color-surface: #{$color-surface};
+    --color-surface-hover: #{$color-surface-hover};
+    --color-surface-border: #{$color-surface-border};
+    --color-paper: #{$color-paper};
+    --color-paper-edge: #{$color-paper-edge};
+    --color-paper-ink: #{$color-paper-ink};
+    --color-paper-muted: #{$color-paper-muted};
+    --color-text-main: #{$color-text-main};
+    --color-text-muted: #{$color-text-muted};
+    --color-gold: #{$color-gold};
+    --color-gold-light: #{$color-gold-light};
+    --color-gold-dark: #{$color-gold-dark};
+    --color-ruby: #{$color-ruby};
+    --color-ruby-dark: #{$color-ruby-dark};
+    --color-emerald: #{$color-emerald};
+    --color-emerald-dark: #{$color-emerald-dark};
+    --color-ice: #{$color-ice};
+}
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+.page {
+    position: relative;
+    min-height: 100vh;
+    margin: 0;
+    padding: 0;
+    overflow-x: hidden;
+    display: flex;
+    flex-direction: column;
+    font-family: $font-ui;
+    color: $color-text-main;
+    background:
+        radial-gradient(circle at 18% 14%, rgba($color-gold, 0.14) 0%, transparent 38%),
+        radial-gradient(circle at 84% 18%, rgba($color-ice, 0.12) 0%, transparent 34%),
+        radial-gradient(circle at 50% 85%, rgba(34, 104, 82, 0.26) 0%, transparent 50%),
+        linear-gradient(180deg, $color-bg-top 0%, $color-bg-mid 52%, $color-bg-bottom 100%);
+    -webkit-font-smoothing: antialiased;
+
+    &__toggle {
+        position: absolute;
+        opacity: 0;
+        pointer-events: none;
+    }
+
+    &__main {
+        position: relative;
+        z-index: $z-content;
+        flex: 1;
+        width: 100%;
+        max-width: $container-width;
+        margin: 0 auto;
+        padding: 18px 20px $space-xl;
+        display: flex;
+        flex-direction: column;
+        gap: $space-xl;
+
+        @include respond($bp-mobile) {
+            padding: $space-sm 16px $space-lg;
+            gap: 34px;
+        }
+    }
+}
