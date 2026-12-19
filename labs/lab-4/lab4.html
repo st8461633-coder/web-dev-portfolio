@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Лабораторна робота №4 — Weekly Plan (CSS Grid)</title>
+    <!-- Кастомні шрифти з підтримкою кирилиці та латиниці -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="lab4.css">
+</head>
+<body>
+    <div class="page">
+        <!-- Компактна навігація портфоліо -->
+        <header class="page-header">
+            <div class="header-text">
+                <p class="eyebrow">Лабораторна робота №4 · CSS Grid</p>
+                <span class="header-sub">Тижневий планер</span>
+            </div>
+            <nav class="header-nav" aria-label="Навігація портфоліо">
+                <a href="../../pages/labs.html" class="back-link">← До лабораторних</a>
+                <a href="../../index.html" class="back-link">На головну</a>
+            </nav>
+        </header>
+
+        <!-- Сцена з планером -->
+        <main class="stage">
+            <div class="planner-scroll">
+                <div class="planner-frame">
+                    <!-- Єдина 4-колонкова CSS Grid сітка точно по шаблону -->
+                    <div class="planner" role="region" aria-label="Тижневий планер Weekly Plan">
+                        <!-- Ряд 1: Шапка планера (вирівняна по тих самих 4 колонках) -->
+                        <header class="planner-header">
+                            <h1 class="planner-title">WEEKLY PLAN</h1>
+
+                            <label class="meta-field meta-week">
+                                <span class="meta-label">WEEK OF</span>
+                                <input type="text" class="line-input" name="week-of" aria-label="Тиждень">
+                            </label>
+
+                            <div class="meta-habit-wrap">
+                                <label class="meta-field">
+                                    <span class="meta-label">HEALTHY HABIT</span>
+                                    <input type="text" class="line-input" name="healthy-habit" aria-label="Корисна звичка">
+                                </label>
+
+                                <div class="habit-checks">
+                                    <label class="habit-option">
+                                        <span>ROCKED IT</span>
+                                        <input type="checkbox" class="cb" name="rocked-it">
+                                    </label>
+                                    <label class="habit-option">
+                                        <span>ROOM FOR IMPROVEMENT</span>
+                                        <input type="checkbox" class="cb" name="room-improvement">
+                                    </label>
+                                </div>
+                            </div>
+                        </header>
+
+                        <!-- Колонка 1, ряди 2–4: TO DO -->
+                        <aside class="todo-column" aria-label="Список справ">
+                            <div class="todo-top-label">TO DO</div>
+
+                            <section class="todo-group" aria-labelledby="goals-title">
+                                <h2 id="goals-title" class="group-title">TOP 3 GOALS</h2>
+                                <div class="todo-list">
+                                    <div class="check-row">
+                                        <input type="checkbox" class="cb" aria-label="Виконати ціль 1">
+                                        <input type="text" class="line-input" aria-label="Ціль 1">
+                                    </div>
+                                    <div class="check-row">
+                                        <input type="checkbox" class="cb" aria-label="Виконати ціль 2">
+                                        <input type="text" class="line-input" aria-label="Ціль 2">
+                                    </div>
+                                    <div class="check-row">
+                                        <input type="checkbox" class="cb" aria-label="Виконати ціль 3">
+                                        <input type="text" class="line-input" aria-label="Ціль 3">
+                                    </div>
+                                </div>
+                            </section>
+
+                            <section class="todo-group" aria-labelledby="else-title">
+                                <h2 id="else-title" class="group-title">EVERYTHING ELSE</h2>
+                                <div class="todo-list">
+                                    <div class="check-row">
+                                        <input type="checkbox" class="cb" aria-label="Виконати завдання 1">
+                                        <input type="text" class="line-input" aria-label="Завдання 1">
+                                    </div>
+                                    <div class="check-row">
+                                        <input type="checkbox" class="cb" aria-label="Виконати завдання 2">
+                                        <input type="text" class="line-input" aria-label="Завдання 2">
+                                    </div>
+                                    <div class="check-row">
+                                        <input type="checkbox" class="cb" aria-label="Виконати завдання 3">
+                                        <input type="text" class="line-input" aria-label="Завдання 3">
+                                    </div>
+                                    <div class="check-row">
+                                        <input type="checkbox" class="cb" aria-label="Виконати завдання 4">
+                                        <input type="text" class="line-input" aria-label="Завдання 4">
+                                    </div>
+                                    <div class="check-row">
+                                        <input type="checkbox" class="cb" aria-label="Виконати завдання 5">
+                                        <input type="text" class="line-input" aria-label="Завдання 5">
+                                    </div>
+                                    <div class="check-row">
+                                        <input type="checkbox" class="cb" aria-label="Виконати завдання 6">
+                                        <input type="text" class="line-input" aria-label="Завдання 6">
+                                    </div>
+                                    <div class="check-row">
+                                        <input type="checkbox" class="cb" aria-label="Виконати завдання 7">
+                                        <input type="text" class="line-input" aria-label="Завдання 7">
+                                    </div>
+                                    <div class="check-row">
+                                        <input type="checkbox" class="cb" aria-label="Виконати завдання 8">
+                                        <input type="text" class="line-input" aria-label="Завдання 8">
+                                    </div>
+                                    <div class="check-row">
+                                        <input type="checkbox" class="cb" aria-label="Виконати завдання 9">
+                                        <input type="text" class="line-input" aria-label="Завдання 9">
+                                    </div>
+                                    <div class="check-row">
+                                        <input type="checkbox" class="cb" aria-label="Виконати завдання 10">
+                                        <input type="text" class="line-input" aria-label="Завдання 10">
+                                    </div>
+                                    <div class="check-row">
+                                        <input type="checkbox" class="cb" aria-label="Виконати завдання 11">
+                                        <input type="text" class="line-input" aria-label="Завдання 11">
+                                    </div>
+                                </div>
+                            </section>
+
+                            <section class="todo-group" aria-labelledby="next-title">
+                                <h2 id="next-title" class="group-title">NEXT WEEK</h2>
+                                <div class="todo-list">
+                                    <div class="check-row">
+                                        <input type="checkbox" class="cb" aria-label="Виконати пункт на наступний тиждень 1">
+                                        <input type="text" class="line-input" aria-label="Наступний тиждень 1">
+                                    </div>
+                                    <div class="check-row">
+                                        <input type="checkbox" class="cb" aria-label="Виконати пункт на наступний тиждень 2">
+                                        <input type="text" class="line-input" aria-label="Наступний тиждень 2">
+                                    </div>
+                                    <div class="check-row">
+                                        <input type="checkbox" class="cb" aria-label="Виконати пункт на наступний тиждень 3">
+                                        <input type="text" class="line-input" aria-label="Наступний тиждень 3">
+                                    </div>
+                                    <div class="check-row">
+                                        <input type="checkbox" class="cb" aria-label="Виконати пункт на наступний тиждень 4">
+                                        <input type="text" class="line-input" aria-label="Наступний тиждень 4">
+                                    </div>
+                                </div>
+                            </section>
+                        </aside>
+
+                        <!-- Ряд 2: Понеділок, Вівторок, Середа -->
+                        <section class="day-card day-mon" aria-label="Понеділок">
+                            <div class="day-header">
+                                <span aria-hidden="true"></span>
+                                <h2 class="day-title">MONDAY</h2>
+                                <input type="checkbox" class="cb day-cb" aria-label="Позначити понеділок виконаним">
+                            </div>
+                            <textarea class="day-notes" aria-label="План на понеділок" placeholder="..."></textarea>
+                        </section>
+
+                        <section class="day-card day-tue" aria-label="Вівторок">
+                            <div class="day-header">
+                                <span aria-hidden="true"></span>
+                                <h2 class="day-title">TUESDAY</h2>
+                                <input type="checkbox" class="cb day-cb" aria-label="Позначити вівторок виконаним">
+                            </div>
+                            <textarea class="day-notes" aria-label="План на вівторок" placeholder="..."></textarea>
+                        </section>
+
+                        <section class="day-card day-wed" aria-label="Середа">
+                            <div class="day-header">
+                                <span aria-hidden="true"></span>
+                                <h2 class="day-title">WEDNESDAY</h2>
+                                <input type="checkbox" class="cb day-cb" aria-label="Позначити середу виконаною">
+                            </div>
+                            <textarea class="day-notes" aria-label="План на середу" placeholder="..."></textarea>
+                        </section>
+
+                        <!-- Ряди 3–4: Четвер і П'ятниця -->
+                        <section class="day-card day-thu" aria-label="Четвер">
+                            <div class="day-header">
+                                <span aria-hidden="true"></span>
+                                <h2 class="day-title">THURSDAY</h2>
+                                <input type="checkbox" class="cb day-cb" aria-label="Позначити четвер виконаним">
+                            </div>
+                            <textarea class="day-notes" aria-label="План на четвер" placeholder="..."></textarea>
+                        </section>
+
+                        <section class="day-card day-fri" aria-label="П'ятниця">
+                            <div class="day-header">
+                                <span aria-hidden="true"></span>
+                                <h2 class="day-title">FRIDAY</h2>
+                                <input type="checkbox" class="cb day-cb" aria-label="Позначити п'ятницю виконаною">
+                            </div>
+                            <textarea class="day-notes" aria-label="План на п'ятницю" placeholder="..."></textarea>
+                        </section>
+
+                        <!-- Колонка 4, ряд 3: Субота / ряд 4: Неділя (напряму в спільній сітці) -->
+                        <section class="day-card day-sat" aria-label="Субота">
+                            <div class="day-header">
+                                <span aria-hidden="true"></span>
+                                <h2 class="day-title">SATURDAY</h2>
+                                <input type="checkbox" class="cb day-cb" aria-label="Позначити суботу виконаною">
+                            </div>
+                            <textarea class="day-notes" aria-label="План на суботу" placeholder="..."></textarea>
+                        </section>
+
+                        <section class="day-card day-sun" aria-label="Неділя">
+                            <div class="day-header">
+                                <span aria-hidden="true"></span>
+                                <h2 class="day-title">SUNDAY</h2>
+                                <input type="checkbox" class="cb day-cb" aria-label="Позначити неділю виконаною">
+                            </div>
+                            <textarea class="day-notes" aria-label="План на неділю" placeholder="..."></textarea>
+                        </section>
+
+                        <!-- Ряд 5: Сіра нижня планка з шаблону -->
+                        <div class="planner-footer-bar" aria-hidden="true"></div>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <footer class="page-footer">
+            <p>Данило Вальчук · Усі поля редагуються, чекбокси клікаються й автоматично закреслюють виконані завдання.</p>
+        </footer>
+    </div>
+</body>
+</html>

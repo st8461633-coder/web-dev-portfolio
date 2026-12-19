@@ -1,0 +1,523 @@
+/* Палітра, шрифти та спільна формула 4 колонок шаблону */
+:root {
+    --font-display: "Oswald", system-ui, -apple-system, sans-serif;
+    --font-ui: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+
+    --planner-cols: 1.18fr 1fr 1fr 1fr;
+
+    --desk-bg: #ebedf0;
+    --sheet-bg: #ffffff;
+    --frame-outer: #c9c9c9;
+    --line-dark: #949494;
+    --line-light: #bdbdbd;
+    --checkbox-border: #bdbdbd;
+    --text-main: #3e3e3e;
+    --text-muted: #6e6e6e;
+    --text-done: #9a9a9a;
+    --focus-tint: #f5f7f9;
+    --checked-day-bg: #f6f8f6;
+}
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+html,
+body {
+    margin: 0;
+    padding: 0;
+    min-height: 100vh;
+    font-family: var(--font-ui);
+    color: var(--text-main);
+    background: linear-gradient(180deg, #f3f4f6 0%, var(--desk-bg) 100%);
+}
+
+/* ==================== КАРКАС СТОРІНКИ (GRID) ==================== */
+.page {
+    min-height: 100vh;
+    width: 100%;
+    max-width: 1320px;
+    margin: 0 auto;
+    padding: clamp(14px, 2vw, 26px) clamp(12px, 2vw, 24px) clamp(18px, 2.2vw, 28px);
+    display: grid;
+    grid-template-rows: auto 1fr auto;
+    gap: clamp(12px, 1.8vw, 20px);
+    align-items: center;
+}
+
+.page-header {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 12px;
+    align-items: center;
+}
+
+.eyebrow {
+    margin: 0;
+    font-size: clamp(0.72rem, 1vw, 0.82rem);
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #525252;
+}
+
+.header-sub {
+    font-size: clamp(0.95rem, 1.4vw, 1.15rem);
+    font-weight: 600;
+    color: #262626;
+}
+
+.header-nav {
+    display: grid;
+    grid-auto-flow: column;
+    gap: 8px;
+}
+
+.back-link {
+    display: inline-grid;
+    place-items: center;
+    padding: 8px 13px;
+    border-radius: 7px;
+    font-size: 0.84rem;
+    font-weight: 600;
+    text-decoration: none;
+    color: #2b2b2b;
+    background-color: #ffffff;
+    border: 1px solid #d1d5db;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+    transition: border-color 0.15s ease, background-color 0.15s ease, transform 0.15s ease;
+}
+
+.back-link:hover {
+    border-color: #525252;
+    background-color: #fafafa;
+    transform: translateY(-1px);
+}
+
+.stage {
+    width: 100%;
+    display: grid;
+    justify-items: center;
+}
+
+/* Зберігає сітку шаблону на вузьких вікнах (без адаптивної перебудови) */
+.planner-scroll {
+    width: 100%;
+    overflow-x: auto;
+    padding: 4px 2px 10px;
+}
+
+/* Зовнішня сіра рамка аркуша (як у шаблоні) */
+.planner-frame {
+    width: 100%;
+    min-width: 740px;
+    max-width: 1240px;
+    margin: 0 auto;
+    padding: clamp(5px, 0.6vw, 8px);
+    background-color: var(--frame-outer);
+    box-shadow: 0 14px 36px rgba(15, 23, 42, 0.14);
+}
+
+/* ==================== ЄДИНА ПЛОСКА СІТКА ПЛАНЕРА (4 × 5) ==================== */
+/*
+   Ряд 1: auto               -> шапка
+   Ряд 2: 2.48fr             -> MON, TUE, WED (верхній великий ряд)
+   Ряд 3: 1fr                -> SAT (верхня половина нижнього ряду)
+   Ряд 4: 1fr                -> SUN (нижня половина нижнього ряду)
+   Ряд 5: 10–15px            -> нижня суцільна сіра планка
+   (TO DO займає ряди 2–4 у кол. 1; THU і FRI — ряди 3–4 у кол. 2 і 3)
+*/
+.planner {
+    width: 100%;
+    min-height: clamp(580px, 74vh, 720px);
+    background-color: var(--sheet-bg);
+    display: grid;
+    grid-template-columns: var(--planner-cols);
+    grid-template-rows: auto minmax(0, 2.48fr) minmax(0, 1fr) minmax(0, 1fr) clamp(10px, 1.2vw, 15px);
+}
+
+/* ==================== ШАПКА ПЛАНЕРА (Ряд 1, ті самі 4 колонки) ==================== */
+.planner-header {
+    grid-column: 1 / 5;
+    grid-row: 1;
+    display: grid;
+    grid-template-columns: var(--planner-cols);
+    align-items: end;
+    border-bottom: 2px solid var(--line-dark);
+}
+
+.planner-title {
+    grid-column: 1;
+    margin: 0;
+    padding: clamp(10px, 1.3vw, 16px) clamp(12px, 1.5vw, 20px) clamp(8px, 1vw, 12px);
+    font-family: var(--font-display);
+    font-size: clamp(1.85rem, 3.5vw, 3rem);
+    font-weight: 600;
+    line-height: 0.92;
+    letter-spacing: 0.02em;
+    color: var(--text-main);
+    white-space: nowrap;
+}
+
+.meta-field {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    align-items: end;
+    gap: 6px;
+    min-width: 0;
+}
+
+.meta-week {
+    grid-column: 2;
+    padding: 0 clamp(10px, 1.2vw, 18px) clamp(9px, 1.1vw, 13px) clamp(6px, 0.8vw, 10px);
+}
+
+.meta-habit-wrap {
+    grid-column: 3 / 5;
+    display: grid;
+    grid-template-columns: 1.12fr auto;
+    align-items: end;
+    gap: clamp(10px, 1.5vw, 22px);
+    padding: clamp(8px, 1vw, 12px) clamp(10px, 1.4vw, 18px) clamp(9px, 1.1vw, 13px) clamp(6px, 0.8vw, 10px);
+}
+
+.meta-label {
+    font-size: clamp(0.66rem, 0.9vw, 0.82rem);
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    color: var(--text-main);
+    white-space: nowrap;
+    padding-bottom: 1px;
+}
+
+.habit-checks {
+    display: grid;
+    gap: 5px;
+    justify-items: end;
+    align-self: center;
+}
+
+.habit-option {
+    display: grid;
+    grid-template-columns: auto auto;
+    align-items: center;
+    gap: 7px;
+    font-size: clamp(0.6rem, 0.78vw, 0.72rem);
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    color: var(--text-main);
+    white-space: nowrap;
+    cursor: pointer;
+    user-select: none;
+}
+
+/* ==================== КОЛОНКА TO DO (Кол. 1, ряди 2–4) ==================== */
+.todo-column {
+    grid-column: 1;
+    grid-row: 2 / 5;
+    border-right: 2px solid var(--line-dark);
+    padding: clamp(6px, 0.8vw, 10px) clamp(12px, 1.5vw, 20px) clamp(10px, 1.2vw, 14px);
+    display: grid;
+    grid-template-rows: auto auto 1fr auto;
+    gap: clamp(10px, 1.3vw, 16px);
+    align-content: start;
+    min-width: 0;
+}
+
+.todo-top-label {
+    text-align: right;
+    font-size: clamp(0.68rem, 0.88vw, 0.8rem);
+    font-weight: 700;
+    letter-spacing: 0.03em;
+    color: var(--text-main);
+    margin-bottom: -6px;
+}
+
+.todo-group {
+    display: grid;
+    gap: clamp(4px, 0.55vw, 7px);
+}
+
+.group-title {
+    margin: 0;
+    font-size: clamp(0.68rem, 0.9vw, 0.82rem);
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    color: var(--text-main);
+}
+
+.todo-list {
+    display: grid;
+    gap: clamp(4px, 0.55vw, 7px);
+}
+
+/* Лінія тягнеться на всю ширину колонки (під чекбоксом і текстом) */
+.check-row {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    align-items: end;
+    gap: clamp(5px, 0.6vw, 8px);
+    padding-bottom: 3px;
+    border-bottom: 1.5px solid var(--line-light);
+    min-width: 0;
+    transition: border-color 0.14s ease, background-color 0.14s ease;
+}
+
+.check-row:hover {
+    background-color: #fafafa;
+}
+
+.check-row:focus-within {
+    border-bottom-color: var(--text-main);
+    background-color: var(--focus-tint);
+}
+
+/* Базові поля вводу (підкреслення в шапці та прозорі рядки в TO DO) */
+.line-input {
+    width: 100%;
+    min-width: 0;
+    border: none;
+    border-bottom: 1.5px solid var(--line-light);
+    border-radius: 0;
+    background: transparent;
+    padding: 2px 3px 3px;
+    font-family: var(--font-ui);
+    font-size: clamp(0.76rem, 0.92vw, 0.88rem);
+    line-height: 1.25;
+    color: var(--text-main);
+    outline: none;
+    transition: border-color 0.14s ease, background-color 0.14s ease, color 0.14s ease;
+}
+
+.line-input:hover {
+    background-color: #fafafa;
+}
+
+.line-input:focus {
+    border-bottom-color: var(--text-main);
+    background-color: var(--focus-tint);
+}
+
+.check-row .line-input {
+    border-bottom: none;
+    padding: 1px 2px 0;
+}
+
+.check-row .line-input:hover,
+.check-row .line-input:focus {
+    background-color: transparent;
+}
+
+/* ==================== ЧЕКБОКСИ (ЧИСТИЙ CSS) ==================== */
+.cb {
+    appearance: none;
+    -webkit-appearance: none;
+    position: relative;
+    width: 14px;
+    height: 14px;
+    margin: 0 0 1px;
+    border: 1.5px solid var(--checkbox-border);
+    border-radius: 1px;
+    background-color: #ffffff;
+    cursor: pointer;
+    flex-shrink: 0;
+    transition: background-color 0.14s ease, border-color 0.14s ease;
+}
+
+.cb:hover {
+    border-color: var(--text-main);
+}
+
+.cb:focus-visible {
+    outline: 2px solid #525252;
+    outline-offset: 2px;
+}
+
+.cb:checked {
+    background-color: var(--text-main);
+    border-color: var(--text-main);
+}
+
+.cb:checked::after {
+    content: "";
+    position: absolute;
+    left: 3.5px;
+    top: 0.5px;
+    width: 4px;
+    height: 8px;
+    border: solid #ffffff;
+    border-width: 0 1.8px 1.8px 0;
+    transform: rotate(45deg);
+}
+
+/* Закреслення тексту, коли чекбокс увімкнено */
+.cb:checked + .line-input {
+    text-decoration: line-through;
+    color: var(--text-done);
+}
+
+/* ==================== КОМІРКИ ДНІВ ТИЖНЯ ==================== */
+.day-card {
+    position: relative;
+    display: grid;
+    grid-template-rows: auto 1fr;
+    gap: 6px;
+    padding: clamp(7px, 0.9vw, 11px) clamp(8px, 1.1vw, 13px) clamp(8px, 1vw, 12px);
+    min-width: 0;
+    min-height: 0;
+    transition: background-color 0.16s ease;
+}
+
+.day-card:has(.day-cb:checked) {
+    background-color: var(--checked-day-bg);
+}
+
+.day-mon {
+    grid-column: 2;
+    grid-row: 2;
+    border-right: 2px solid var(--line-dark);
+    border-bottom: 2px solid var(--line-dark);
+}
+
+.day-tue {
+    grid-column: 3;
+    grid-row: 2;
+    border-right: 2px solid var(--line-dark);
+    border-bottom: 2px solid var(--line-dark);
+}
+
+.day-wed {
+    grid-column: 4;
+    grid-row: 2;
+    border-bottom: 2px solid var(--line-dark);
+}
+
+.day-thu {
+    grid-column: 2;
+    grid-row: 3 / 5;
+    border-right: 2px solid var(--line-dark);
+}
+
+.day-fri {
+    grid-column: 3;
+    grid-row: 3 / 5;
+    border-right: 2px solid var(--line-dark);
+}
+
+.day-sat {
+    grid-column: 4;
+    grid-row: 3;
+    border-bottom: 2px solid var(--line-dark);
+}
+
+.day-sun {
+    grid-column: 4;
+    grid-row: 4;
+}
+
+/* Сірі кутові трикутники на стиках (як у шаблоні; на SUNDAY немає) */
+.day-mon::before,
+.day-thu::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 11px;
+    height: 11px;
+    background-color: var(--line-dark);
+    clip-path: polygon(0 0, 100% 0, 0 100%);
+    pointer-events: none;
+    z-index: 2;
+}
+
+.day-tue::before,
+.day-wed::before,
+.day-fri::before,
+.day-sat::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -1px;
+    transform: translateX(-50%);
+    width: 18px;
+    height: 11px;
+    background-color: var(--line-dark);
+    clip-path: polygon(0 0, 100% 0, 50% 100%);
+    pointer-events: none;
+    z-index: 2;
+}
+
+.day-header {
+    display: grid;
+    grid-template-columns: 14px 1fr 14px;
+    align-items: center;
+    gap: 6px;
+}
+
+.day-title {
+    margin: 0;
+    text-align: center;
+    font-size: clamp(0.7rem, 0.94vw, 0.85rem);
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    color: var(--text-main);
+    user-select: none;
+}
+
+.day-cb {
+    margin: 0;
+}
+
+.day-notes {
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+    border: none;
+    border-radius: 3px;
+    background: transparent;
+    padding: 4px 6px;
+    resize: none;
+    outline: none;
+    font-family: var(--font-ui);
+    font-size: clamp(0.78rem, 0.96vw, 0.9rem);
+    line-height: 1.5;
+    color: var(--text-main);
+    transition: background-color 0.14s ease;
+}
+
+.day-notes::placeholder {
+    color: transparent;
+}
+
+.day-notes:hover {
+    background-color: rgba(0, 0, 0, 0.015);
+}
+
+.day-notes:focus {
+    background-color: var(--focus-tint);
+    box-shadow: inset 0 0 0 1px #d4d4d8;
+}
+
+.day-notes:focus::placeholder {
+    color: #b0b0b0;
+}
+
+/* Ряд 5: нижня суцільна сіра планка */
+.planner-footer-bar {
+    grid-column: 1 / 5;
+    grid-row: 5;
+    background-color: var(--line-dark);
+}
+
+/* Підпис під планером */
+.page-footer {
+    text-align: center;
+    font-size: 0.82rem;
+    color: var(--text-muted);
+}
+
+.page-footer p {
+    margin: 0;
+}
