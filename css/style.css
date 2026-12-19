@@ -198,59 +198,116 @@ footer a {
 footer a:hover {
     text-decoration: underline;
 }
-/* Стилі для форми реєстрації (ЛР №1) */
+/* Стилі для форми реєстрації (ЛР №1 + ПР №2: Основи CSS) */
 .reg-form {
-    max-width: 520px;
-    margin-top: 16px;
+    position: relative;
+    width: 100%;
+    max-width: 480px;
+    margin: 32px auto 18px;
+    padding: 36px 28px 28px;
+    background-color: #eff6ff;
+    background: linear-gradient(145deg, #eff6ff, #e0e7ff);
+    color: #0f172a;
+    border: 2px solid #bfdbfe;
+    border-radius: 16px;
+    box-shadow: 0 12px 28px rgba(30, 58, 138, 0.16);
+}
+
+/* Бейдж із абсолютним позиціюванням усередині форми */
+.reg-form::before {
+    content: "Реєстрація";
+    position: absolute;
+    top: -14px;
+    right: 24px;
+    background-color: #1e3a8a;
+    color: #ffffff;
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    padding: 4px 14px;
+    border-radius: 999px;
+    box-shadow: 0 4px 10px rgba(30, 58, 138, 0.25);
 }
 
 .form-group {
-    margin-bottom: 14px;
+    margin-bottom: 16px;
 }
 
 .form-group label {
     display: block;
     font-weight: 600;
+    font-size: 0.95rem;
     margin-bottom: 6px;
-    color: #1f2937;
+    color: #1e293b;
 }
 
 .form-group input,
 .form-group select {
     width: 100%;
-    padding: 10px 12px;
+    padding: 11px 14px;
     border: 1px solid #cbd5e1;
-    border-radius: 6px;
+    border-radius: 8px;
     font-size: 0.95rem;
     font-family: inherit;
+    color: #0f172a;
     background-color: #ffffff;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+/* Селектор за атрибутом: виділення обов'язкових полів */
+.reg-form input[required] {
+    border-left: 4px solid #1e3a8a;
 }
 
 .form-group input:focus,
 .form-group select:focus {
     outline: none;
     border-color: #2563eb;
-    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.2);
+}
+
+.reg-form input[required]:focus {
+    border-left-color: #2563eb;
+}
+
+.form-actions {
+    margin-top: 22px;
 }
 
 .btn-submit {
+    width: 100%;
     background-color: #1e3a8a;
     color: #ffffff;
     border: none;
-    padding: 12px 24px;
-    border-radius: 6px;
+    padding: 13px 24px;
+    border-radius: 8px;
     font-size: 1rem;
     font-weight: 600;
     cursor: pointer;
-    transition: background-color 0.2s;
+    box-shadow: 0 4px 12px rgba(30, 58, 138, 0.22);
+    transition: background-color 0.2s, transform 0.15s, box-shadow 0.2s;
 }
 
 .btn-submit:hover {
     background-color: #2563eb;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 18px rgba(37, 99, 235, 0.28);
+}
+
+.btn-submit:active {
+    transform: translateY(0);
 }
 
 .form-hint {
     font-size: 0.85rem;
     color: #4b5563;
+    text-align: center;
     margin-top: 6px;
+}
+
+@media (max-width: 520px) {
+    .reg-form {
+        padding: 32px 18px 22px;
+    }
 }

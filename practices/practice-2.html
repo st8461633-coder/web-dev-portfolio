@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Практична робота №2 — Основи CSS</title>
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+    <header>
+        <h1>Практична робота №2. Основи CSS</h1>
+        <nav aria-label="Головна навігація">
+            <ul>
+                <li><a href="../index.html">Головна</a></li>
+                <li><a href="../pages/about.html">Про мене</a></li>
+                <li><a href="../pages/practices.html" class="active">Практичні роботи</a></li>
+                <li><a href="../pages/labs.html">Лабораторні заняття</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section>
+            <h2>Стилізована форма реєстрації</h2>
+            <p class="form-hint">
+                Стилізація веб-форми з <a href="../labs/lab-1.html">лабораторної роботи №1</a> за допомогою зовнішнього CSS (<code>css/style.css</code>).
+                Поля, позначені зірочкою (*), є обов'язковими.
+            </p>
+
+            <form class="reg-form" action="https://webhook.site/4670b8ea-1cb8-4b4b-acf8-8e6778afd32f" method="POST">
+                <div class="form-group">
+                    <label for="first_name">Ім'я: *</label>
+                    <input type="text" id="first_name" name="first_name" placeholder="Введіть ім'я" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="last_name">Прізвище: *</label>
+                    <input type="text" id="last_name" name="last_name" placeholder="Введіть прізвище" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="email">Електронна пошта: *</label>
+                    <input type="email" id="email" name="email" placeholder="Введіть електронну пошту" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="password">Пароль: *</label>
+                    <input type="password" id="password" name="password" placeholder="Введіть пароль" minlength="6" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="confirm_password">Підтвердження паролю: *</label>
+                    <input type="password" id="confirm_password" name="confirm_password" placeholder="Повторіть пароль" minlength="6" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="birth_date">Дата народження:</label>
+                    <input type="date" id="birth_date" name="birth_date">
+                </div>
+
+                <div class="form-group">
+                    <label for="gender">Стать:</label>
+                    <select id="gender" name="gender">
+                        <option value="">Не вказано</option>
+                        <option value="male">Чоловіча</option>
+                        <option value="female">Жіноча</option>
+                        <option value="other">Інше</option>
+                    </select>
+                </div>
+
+                <div class="form-actions">
+                    <input type="submit" name="submit" value="Зареєструватися" class="btn-submit">
+                </div>
+            </form>
+            <p class="form-hint">Для тестування не вводь справжній пароль.</p>
+        </section>
+    </main>
+
+    <footer>
+        <p>Роки навчання: 2023–2027 | Контакти: <a href="mailto:valchukdanya@gmail.com">valchukdanya@gmail.com</a> | <a href="../index.html">Головна</a> | <a href="https://github.com/st8461633-coder/web-dev-portfolio" target="_blank" rel="noopener">GitHub</a></p>
+    </footer>
+</body>
+</html>
