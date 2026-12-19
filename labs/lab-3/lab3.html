@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>YouTube — ЛР №3 та ПР №3 (FlexBox)</title>
+    <link rel="stylesheet" href="lab3.css">
+</head>
+<body>
+    <div class="app-layout">
+        <!-- Бокова панель (синя рамка на шаблоні) -->
+        <aside class="sidebar" aria-label="Бокова навігація YouTube">
+            <div class="sidebar-brand">
+                <button class="icon-btn menu-btn" type="button" aria-label="Меню">
+                    <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true">
+                        <path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/>
+                    </svg>
+                </button>
+                <a href="#" class="brand-link" aria-label="YouTube Головна">
+                    <svg viewBox="0 0 28 20" width="28" height="20" aria-hidden="true">
+                        <rect width="28" height="20" rx="5" fill="#ff0000"/>
+                        <path d="M11 6l6 4-6 4V6z" fill="#ffffff"/>
+                    </svg>
+                    <span class="brand-text">YouTube</span>
+                    <sup class="brand-ua">UA</sup>
+                </a>
+            </div>
+
+            <!-- Група 1: Основне меню -->
+            <nav class="sidebar-section sidebar-primary" aria-label="Основні розділи">
+                <a href="#" class="nav-item active" aria-current="page">
+                    <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true">
+                        <path d="M12 3l9 8h-3v9h-5v-6h-2v6H6v-9H3l9-8z"/>
+                    </svg>
+                    <span class="nav-label">Головна</span>
+                </a>
+                <a href="#shorts" class="nav-item">
+                    <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true">
+                        <path d="M17.77 10.32l-1.2-.5L18 9.06a3.74 3.74 0 0 0-3.5-6.62L6 6.94a3.74 3.74 0 0 0 .23 6.74l1.2.49L6 14.93a3.75 3.75 0 0 0 3.5 6.63l8.5-4.5a3.74 3.74 0 0 0-.23-6.74zM10 14.65v-5.3L15 12l-5 2.65z"/>
+                    </svg>
+                    <span class="nav-label">Shorts</span>
+                </a>
+                <a href="#" class="nav-item">
+                    <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true">
+                        <path d="M4 6h16v2H4V6zm2-4h12v2H6V2zm14 8v10H4V10h16zm-10 2v6l5-3-5-3z"/>
+                    </svg>
+                    <span class="nav-label">Підписки</span>
+                </a>
+                <a href="#" class="nav-item">
+                    <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true">
+                        <path d="M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2zm0 16a6 6 0 1 1 6-6 6 6 0 0 1-6 6zm-2-9l5 3-5 3V9z"/>
+                    </svg>
+                    <span class="nav-label">Music</span>
+                </a>
+            </nav>
+
+            <!-- Група 2: Ви -->
+            <div class="sidebar-section sidebar-extra">
+                <a href="#" class="section-link">
+                    <span>Ви</span>
+                    <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true">
+                        <path d="M10 6L8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z"/>
+                    </svg>
+                </a>
+                <a href="#" class="nav-item">
+                    <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true">
+                        <circle cx="12" cy="8" r="4"/>
+                        <path d="M4 20a8 8 0 0 1 16 0H4z"/>
+                    </svg>
+                    <span class="nav-label">Ваш канал</span>
+                </a>
+                <a href="#" class="nav-item">
+                    <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true">
+                        <path d="M13 3a9 9 0 1 0 8.95 10h-2A7 7 0 1 1 13 5a6.9 6.9 0 0 1 4.95 2.05L15 10h7V3l-2.64 2.64A8.96 8.96 0 0 0 13 3zm-1 5v5l4.28 2.54.72-1.21-3.5-2.08V8H12z"/>
+                    </svg>
+                    <span class="nav-label">Історія</span>
+                </a>
+                <a href="#" class="nav-item">
+                    <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true">
+                        <path d="M4 4h16a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2zm6 4v8l6-4-6-4z"/>
+                    </svg>
+                    <span class="nav-label">Ваші відео</span>
+                </a>
+                <a href="#" class="nav-item">
+                    <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true">
+                        <path d="M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2zm-1 5h2v4h3v2h-5V7z"/>
+                    </svg>
+                    <span class="nav-label">Переглянути пізніше</span>
+                </a>
+                <a href="#" class="nav-item">
+                    <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true">
+                        <path d="M11 3h2v9.17l3.59-3.58L18 10l-6 6-6-6 1.41-1.41L11 12.17V3zM5 18h14v2H5v-2z"/>
+                    </svg>
+                    <span class="nav-label">Завантаження</span>
+                </a>
+                <a href="#" class="nav-item">
+                    <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true">
+                        <path d="M7.41 8.59L12 13.17l4.59-4.58L18 10l-6 6-6-6 1.41-1.41z"/>
+                    </svg>
+                    <span class="nav-label">Показати більше</span>
+                </a>
+            </div>
+
+            <!-- Група 3: Підписки -->
+            <div class="sidebar-section sidebar-extra">
+                <h2 class="sidebar-title">Підписки</h2>
+                <a href="#" class="nav-item sub-item">
+                    <span class="sub-avatar av-blue">В</span>
+                    <span class="nav-label">Веб-розробка UA</span>
+                    <span class="dot-new" aria-hidden="true"></span>
+                </a>
+                <a href="#" class="nav-item sub-item">
+                    <span class="sub-avatar av-emerald">К</span>
+                    <span class="nav-label">Код і Кава</span>
+                    <span class="dot-new" aria-hidden="true"></span>
+                </a>
+                <a href="#" class="nav-item sub-item">
+                    <span class="sub-avatar av-red">Т</span>
+                    <span class="nav-label">Техно Огляд</span>
+                    <span class="dot-live" aria-label="Наживо"></span>
+                </a>
+                <a href="#" class="nav-item sub-item">
+                    <span class="sub-avatar av-purple">Д</span>
+                    <span class="nav-label">Дизайн Сфера</span>
+                </a>
+                <a href="#" class="nav-item sub-item">
+                    <span class="sub-avatar av-amber">Н</span>
+                    <span class="nav-label">Наукпоп Дайджест</span>
+                    <span class="dot-new" aria-hidden="true"></span>
+                </a>
+                <a href="#" class="nav-item sub-item">
+                    <span class="sub-avatar av-cyan">К</span>
+                    <span class="nav-label">КіберПростір</span>
+                </a>
+                <a href="#" class="nav-item sub-item">
+                    <span class="sub-avatar av-pink">Ф</span>
+                    <span class="nav-label">Фронтенд Лаб</span>
+                </a>
+                <a href="#" class="nav-item">
+                    <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true">
+                        <path d="M7.41 8.59L12 13.17l4.59-4.58L18 10l-6 6-6-6 1.41-1.41z"/>
+                    </svg>
+                    <span class="nav-label">Показати ще 24</span>
+                </a>
+            </div>
+
+            <!-- Повернення до сайту-портфоліо -->
+            <div class="sidebar-footer sidebar-extra">
+                <a href="../../index.html" class="portfolio-back">← Назад до портфоліо</a>
+                <p class="sidebar-note">ЛР №3 · ПР №3 · FlexBox<br>Данило Вальчук</p>
+            </div>
+        </aside>
+
+        <!-- Основна права частина -->
+        <div class="main-wrapper">
+            <!-- Верхня шапка (чорна рамка на шаблоні) -->
+            <header class="topbar">
+                <div class="topbar-mobile-brand">
+                    <a href="#" class="brand-link" aria-label="YouTube">
+                        <svg viewBox="0 0 28 20" width="26" height="18" aria-hidden="true">
+                            <rect width="28" height="20" rx="5" fill="#ff0000"/>
+                            <path d="M11 6l6 4-6 4V6z" fill="#ffffff"/>
+                        </svg>
+                        <span class="brand-text">YouTube</span>
+                    </a>
+                </div>
+
+                <div class="search-area">
+                    <form class="search-form" action="#" method="get" role="search">
+                        <input type="search" class="search-input" placeholder="Пошук" aria-label="Пошук відео">
+                        <button type="submit" class="search-btn" aria-label="Шукати">
+                            <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true">
+                                <path d="M15.5 14h-.79l-.28-.27A6.47 6.47 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 5 1.5-1.5-5-5zm-6 0A4.5 4.5 0 1 1 14 9.5 4.5 4.5 0 0 1 9.5 14z"/>
+                            </svg>
+                        </button>
+                    </form>
+                    <button type="button" class="icon-btn mic-btn" aria-label="Голосовий пошук">
+                        <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true">
+                            <path d="M12 14a3 3 0 0 0 3-3V5a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.92V21h2v-3.08A7 7 0 0 0 19 11h-2z"/>
+                        </svg>
+                    </button>
+                </div>
+
+                <div class="topbar-actions">
+                    <button type="button" class="icon-btn" aria-label="Створити відео">
+                        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <rect x="3" y="6" width="13" height="12" rx="2"/>
+                            <path d="M16 10l5-3v10l-5-3zM9.5 9.5v5M7 12h5"/>
+                        </svg>
+                    </button>
+                    <button type="button" class="icon-btn bell-btn" aria-label="Сповіщення: 3 нові">
+                        <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true">
+                            <path d="M12 22a2 2 0 0 0 2-2h-4a2 2 0 0 0 2 2zm6-6v-5c0-3.07-1.63-5.64-4.5-6.32V4a1.5 1.5 0 0 0-3 0v.68C7.64 5.36 6 7.92 6 11v5l-2 2v1h16v-1l-2-2z"/>
+                        </svg>
+                        <span class="badge-count" aria-hidden="true">3</span>
+                    </button>
+                    <a href="../../index.html" class="user-avatar" title="Профіль Данила — повернутися до портфоліо">Д</a>
+                </div>
+            </header>
+
+            <!-- Смужка фільтрів / категорій (червона рамка) -->
+            <nav class="chips-bar" aria-label="Категорії">
+                <a href="#" class="chip active">Усі</a>
+                <a href="#" class="chip">Ігри</a>
+                <a href="#" class="chip">Музика</a>
+                <a href="#" class="chip">Прямі трансляції</a>
+                <a href="#" class="chip">HTML і CSS</a>
+                <a href="#" class="chip">JavaScript</a>
+                <a href="#" class="chip">UI/UX Дизайн</a>
+                <a href="#" class="chip">Новини</a>
+                <a href="#" class="chip">Наука</a>
+                <a href="#" class="chip">Нещодавні завантаження</a>
+                <a href="#" class="chip">Ви дивилися</a>
+            </nav>
+
+            <!-- Контент -->
+            <main class="content">
+                <h1 class="sr-only">YouTube — макет головної сторінки на Flexbox</h1>
+
+                <!-- Сітка відео (2 ряди × 4 картки на десктопі) -->
+                <section class="videos-section" aria-label="Рекомендовані відео">
+                    <div class="video-grid">
+                        <!-- Відео 1 -->
+                        <article class="video-card">
+                            <a href="#" class="thumb cover-1">
+                                <span class="thumb-tag">CSS3</span>
+                                <span class="thumb-title">FLEXBOX</span>
+                                <span class="thumb-sub">Повний розбір властивостей</span>
+                                <span class="thumb-duration">21:14</span>
+                            </a>
+                            <div class="video-info">
+                                <span class="channel-avatar av-blue" aria-hidden="true">В</span>
+                                <div class="video-meta">
+                                    <h3 class="video-title"><a href="#">Flexbox за 20 хвилин: повний розбір усіх властивостей для верстки</a></h3>
+                                    <p class="channel-name">
+                                        Веб-розробка UA
+                                        <svg class="verified" viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-label="Підтверджений канал">
+                                            <path d="M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2zm-1.4 14.2l-3.6-3.6 1.4-1.4 2.2 2.2 4.9-4.9 1.4 1.4-6.3 6.3z"/>
+                                        </svg>
+                                    </p>
+                                    <p class="video-stats">142 тис. переглядів • 3 тижні тому</p>
+                                </div>
+                                <button type="button" class="more-btn" aria-label="Більше дій">
+                                    <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true">
+                                        <circle cx="12" cy="5" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="12" cy="19" r="1.8"/>
+                                    </svg>
+                                </button>
+                            </div>
+                        </article>
+
+                        <!-- Відео 2 -->
+                        <article class="video-card">
+                            <a href="#" class="thumb cover-2">
+                                <span class="thumb-tag">ПОРІВНЯННЯ</span>
+                                <span class="thumb-title">FLEX vs GRID</span>
+                                <span class="thumb-sub">Коли і що обирати</span>
+                                <span class="thumb-duration">16:48</span>
+                            </a>
+                            <div class="video-info">
+                                <span class="channel-avatar av-pink" aria-hidden="true">Ф</span>
+                                <div class="video-meta">
+                                    <h3 class="video-title"><a href="#">Як влаштована сучасна верстка: Flexbox проти CSS Grid на прикладах</a></h3>
+                                    <p class="channel-name">
+                                        Фронтенд Лаб
+                                        <svg class="verified" viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-label="Підтверджений канал">
+                                            <path d="M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2zm-1.4 14.2l-3.6-3.6 1.4-1.4 2.2 2.2 4.9-4.9 1.4 1.4-6.3 6.3z"/>
+                                        </svg>
+                                    </p>
+                                    <p class="video-stats">89 тис. переглядів • 1 місяць тому</p>
+                                </div>
+                                <button type="button" class="more-btn" aria-label="Більше дій">
+                                    <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true">
+                                        <circle cx="12" cy="5" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="12" cy="19" r="1.8"/>
+                                    </svg>
+                                </button>
+                            </div>
+                        </article>
+
+                        <!-- Відео 3 -->
+                        <article class="video-card">
+                            <a href="#" class="thumb cover-3">
+                                <span class="thumb-tag">VS CODE</span>
+                                <span class="thumb-title">ТОП-7 ФІШОК</span>
+                                <span class="thumb-sub">Швидша робота в редакторі</span>
+                                <span class="thumb-duration">12:35</span>
+                            </a>
+                            <div class="video-info">
+                                <span class="channel-avatar av-emerald" aria-hidden="true">К</span>
+                                <div class="video-meta">
+                                    <h3 class="video-title"><a href="#">Топ-7 фішок VS Code, які щодня економлять години роботи</a></h3>
+                                    <p class="channel-name">Код і Кава</p>
+                                    <p class="video-stats">64 тис. переглядів • 5 днів тому</p>
+                                </div>
+                                <button type="button" class="more-btn" aria-label="Більше дій">
+                                    <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true">
+                                        <circle cx="12" cy="5" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="12" cy="19" r="1.8"/>
+                                    </svg>
+                                </button>
+                            </div>
+                        </article>
+
+                        <!-- Відео 4 -->
+                        <article class="video-card">
+                            <a href="#" class="thumb cover-4">
+                                <span class="thumb-tag">UI / UX</span>
+                                <span class="thumb-title">DARK MODE</span>
+                                <span class="thumb-sub">Контраст і типографіка</span>
+                                <span class="thumb-duration">19:02</span>
+                            </a>
+                            <div class="video-info">
+                                <span class="channel-avatar av-purple" aria-hidden="true">Д</span>
+                                <div class="video-meta">
+                                    <h3 class="video-title"><a href="#">Як створювати зручний темний інтерфейс: контраст, тіні та палітра</a></h3>
+                                    <p class="channel-name">
+                                        Дизайн Сфера
+                                        <svg class="verified" viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-label="Підтверджений канал">
+                                            <path d="M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2zm-1.4 14.2l-3.6-3.6 1.4-1.4 2.2 2.2 4.9-4.9 1.4 1.4-6.3 6.3z"/>
+                                        </svg>
+                                    </p>
+                                    <p class="video-stats">53 тис. переглядів • 2 тижні тому</p>
+                                </div>
+                                <button type="button" class="more-btn" aria-label="Більше дій">
+                                    <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true">
+                                        <circle cx="12" cy="5" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="12" cy="19" r="1.8"/>
+                                    </svg>
+                                </button>
+                            </div>
+                        </article>
+
+                        <!-- Відео 5 -->
+                        <article class="video-card">
+                            <a href="#" class="thumb cover-5">
+                                <span class="thumb-tag">ДЕПЛОЙ</span>
+                                <span class="thumb-title">GIT PAGES</span>
+                                <span class="thumb-sub">Публікація сайту з нуля</span>
+                                <span class="thumb-duration">14:20</span>
+                            </a>
+                            <div class="video-info">
+                                <span class="channel-avatar av-blue" aria-hidden="true">В</span>
+                                <div class="video-meta">
+                                    <h3 class="video-title"><a href="#">Git та GitHub Pages: як безкоштовно опублікувати своє портфоліо</a></h3>
+                                    <p class="channel-name">
+                                        Веб-розробка UA
+                                        <svg class="verified" viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-label="Підтверджений канал">
+                                            <path d="M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2zm-1.4 14.2l-3.6-3.6 1.4-1.4 2.2 2.2 4.9-4.9 1.4 1.4-6.3 6.3z"/>
+                                        </svg>
+                                    </p>
+                                    <p class="video-stats">215 тис. переглядів • 4 місяці тому</p>
+                                </div>
+                                <button type="button" class="more-btn" aria-label="Більше дій">
+                                    <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true">
+                                        <circle cx="12" cy="5" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="12" cy="19" r="1.8"/>
+                                    </svg>
+                                </button>
+                            </div>
+                        </article>
+
+                        <!-- Відео 6 -->
+                        <article class="video-card">
+                            <a href="#" class="thumb cover-6">
+                                <span class="thumb-tag tag-live">ОГЛЯД</span>
+                                <span class="thumb-title">МЕХАНІКА</span>
+                                <span class="thumb-sub">Клавіатура для коду та ігор</span>
+                                <span class="thumb-duration">23:51</span>
+                            </a>
+                            <div class="video-info">
+                                <span class="channel-avatar av-red" aria-hidden="true">Т</span>
+                                <div class="video-meta">
+                                    <h3 class="video-title"><a href="#">Тест механічної клавіатури після місяця щоденного кодингу</a></h3>
+                                    <p class="channel-name">Техно Огляд</p>
+                                    <p class="video-stats">97 тис. переглядів • 1 день тому</p>
+                                </div>
+                                <button type="button" class="more-btn" aria-label="Більше дій">
+                                    <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true">
+                                        <circle cx="12" cy="5" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="12" cy="19" r="1.8"/>
+                                    </svg>
+                                </button>
+                            </div>
+                        </article>
+
+                        <!-- Відео 7 -->
+                        <article class="video-card">
+                            <a href="#" class="thumb cover-7">
+                                <span class="thumb-tag">МЕРЕЖІ</span>
+                                <span class="thumb-title">ЯК ПРАЦЮЄ WEB</span>
+                                <span class="thumb-sub">DNS • HTTP • HTTPS • TLS</span>
+                                <span class="thumb-duration">28:17</span>
+                            </a>
+                            <div class="video-info">
+                                <span class="channel-avatar av-amber" aria-hidden="true">Н</span>
+                                <div class="video-meta">
+                                    <h3 class="video-title"><a href="#">Що відбувається за мілісекунди, коли ти відкриваєш сайт у браузері</a></h3>
+                                    <p class="channel-name">
+                                        Наукпоп Дайджест
+                                        <svg class="verified" viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-label="Підтверджений канал">
+                                            <path d="M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2zm-1.4 14.2l-3.6-3.6 1.4-1.4 2.2 2.2 4.9-4.9 1.4 1.4-6.3 6.3z"/>
+                                        </svg>
+                                    </p>
+                                    <p class="video-stats">310 тис. переглядів • 6 місяців тому</p>
+                                </div>
+                                <button type="button" class="more-btn" aria-label="Більше дій">
+                                    <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true">
+                                        <circle cx="12" cy="5" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="12" cy="19" r="1.8"/>
+                                    </svg>
+                                </button>
+                            </div>
+                        </article>
+
+                        <!-- Відео 8 -->
+                        <article class="video-card">
+                            <a href="#" class="thumb cover-8">
+                                <span class="thumb-tag">БЕЗПЕКА</span>
+                                <span class="thumb-title">ЗАХИСТ ДАНИХ</span>
+                                <span class="thumb-sub">5 типових помилок</span>
+                                <span class="thumb-duration">11:44</span>
+                            </a>
+                            <div class="video-info">
+                                <span class="channel-avatar av-cyan" aria-hidden="true">К</span>
+                                <div class="video-meta">
+                                    <h3 class="video-title"><a href="#">Кібербезпека для новачків: 5 помилок із паролями та 2FA</a></h3>
+                                    <p class="channel-name">КіберПростір</p>
+                                    <p class="video-stats">76 тис. переглядів • 10 днів тому</p>
+                                </div>
+                                <button type="button" class="more-btn" aria-label="Більше дій">
+                                    <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true">
+                                        <circle cx="12" cy="5" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="12" cy="19" r="1.8"/>
+                                    </svg>
+                                </button>
+                            </div>
+                        </article>
+                    </div>
+                </section>
+
+                <!-- Блок YouTube Shorts -->
+                <section id="shorts" class="shorts-section" aria-label="YouTube Shorts">
+                    <div class="shorts-header">
+                        <h2 class="shorts-heading">
+                            <svg viewBox="0 0 24 24" width="24" height="24" fill="#ff0000" aria-hidden="true">
+                                <path d="M17.77 10.32l-1.2-.5L18 9.06a3.74 3.74 0 0 0-3.5-6.62L6 6.94a3.74 3.74 0 0 0 .23 6.74l1.2.49L6 14.93a3.75 3.75 0 0 0 3.5 6.63l8.5-4.5a3.74 3.74 0 0 0-.23-6.74zM10 14.65v-5.3L15 12l-5 2.65z"/>
+                            </svg>
+                            <span>YouTube Shorts</span>
+                        </h2>
+                        <button type="button" class="icon-btn" aria-label="Закрити розділ Shorts">
+                            <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true">
+                                <path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/>
+                            </svg>
+                        </button>
+                    </div>
+
+                    <div class="shorts-row">
+                        <article class="short-card">
+                            <a href="#" class="short-cover sc-1">
+                                <span class="short-badge">SHORTS</span>
+                                <span class="short-cover-text">CSS ТРЮК ЗА 30 СЕК</span>
+                            </a>
+                            <h3 class="short-title"><a href="#">1 рядок CSS, який миттєво центрує будь-який блок</a></h3>
+                            <p class="video-stats">320 тис. переглядів</p>
+                        </article>
+
+                        <article class="short-card">
+                            <a href="#" class="short-cover sc-2">
+                                <span class="short-badge">SHORTS</span>
+                                <span class="short-cover-text">MIN-WIDTH: 0</span>
+                            </a>
+                            <h3 class="short-title"><a href="#">Чому Flex-контейнер іноді розтягує всю сторінку</a></h3>
+                            <p class="video-stats">148 тис. переглядів</p>
+                        </article>
+
+                        <article class="short-card">
+                            <a href="#" class="short-cover sc-3">
+                                <span class="short-badge">SHORTS</span>
+                                <span class="short-cover-text">CTRL + D</span>
+                            </a>
+                            <h3 class="short-title"><a href="#">Улюблене поєднання клавіш у VS Code для швидкої верстки</a></h3>
+                            <p class="video-stats">94 тис. переглядів</p>
+                        </article>
+
+                        <article class="short-card">
+                            <a href="#" class="short-cover sc-4">
+                                <span class="short-badge">SHORTS</span>
+                                <span class="short-cover-text">FOCUS UI</span>
+                            </a>
+                            <h3 class="short-title"><a href="#">Навіщо лишати видиме підсвічування для клавіатури</a></h3>
+                            <p class="video-stats">67 тис. переглядів</p>
+                        </article>
+
+                        <article class="short-card">
+                            <a href="#" class="short-cover sc-5">
+                                <span class="short-badge">SHORTS</span>
+                                <span class="short-cover-text">GIT HACK</span>
+                            </a>
+                            <h3 class="short-title"><a href="#">Як правильно називати коміти, щоб не заплутатись</a></h3>
+                            <p class="video-stats">112 тис. переглядів</p>
+                        </article>
+                    </div>
+                </section>
+
+                <!-- Компактне посилання назад для планшета/мобільного -->
+                <footer class="mobile-back-footer">
+                    <a href="../../index.html" class="portfolio-back">← Повернутись у портфоліо</a>
+                    <span>ЛР №3 · ПР №3 · FlexBox</span>
+                </footer>
+            </main>
+        </div>
+    </div>
+</body>
+</html>
